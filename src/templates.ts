@@ -10,7 +10,7 @@ type Img = { name: string; alt: string; sizes?: string; priority?: boolean; cls?
 
 const PORTRAIT = { w: 1600, h: 2413 }
 const LANDSCAPE = { w: 1600, h: 1061 }
-const landscapes = new Set(['bainmarie-color', 'vitrine-color', 'team-counter', 'interior-view', 'terrace-sign', 'counter'])
+const landscapes = new Set(['bainmarie-color', 'vitrine-color', 'team-counter', 'interior-view', 'terrace-sign', 'counter', 'team-facade', 'staff-smile'])
 
 function img({ name, alt, sizes = '(max-width: 760px) 100vw, 50vw', priority = false, cls = '' }: Img) {
   const d = landscapes.has(name) ? LANDSCAPE : PORTRAIT
@@ -33,7 +33,7 @@ export function header(activePath: string) {
     <a class="skip-link" href="#main">Naar de inhoud</a>
     <header class="site-header" data-header>
       <a class="brand" href="${B}/" aria-label="Made's Warung Amsterdam, home">
-        <span class="brand-mark">Made's<em>Warung</em></span>
+        <img src="${B}/assets/mades-logo.png" width="108" height="74" alt="Made's Warung Amsterdam" />
       </a>
       <nav class="desktop-nav" aria-label="Hoofdnavigatie">${navLinks(activePath)}</nav>
       <p class="open-status"><span class="dot" aria-hidden="true"></span><span data-open-text>Wo t/m ma · 12:00–20:00</span></p>
@@ -271,7 +271,7 @@ export function cateringPage() {
         <p>Wij brengen alles in rechauds, bouwen het buffet op en halen de materialen de volgende dag weer op.</p>
         <a class="btn btn-ink" href="mailto:${MAIL}?subject=Cateringaanvraag">Vraag catering aan</a>
       </div>
-      <figure class="page-hero-photo">${img({ name: 'wok-cook', alt: "Kok schudt de wok met nasi goreng", sizes: '(max-width: 900px) 100vw, 55vw', priority: true })}</figure>
+      <figure class="page-hero-photo">${img({ name: 'wok-chicken', alt: "Kok roert glanzende ketjap-kip in de wok voor catering", sizes: '(max-width: 900px) 100vw, 55vw', priority: true })}</figure>
     </section>
     <section class="section">
       <h2 class="section-title reveal">Catering <em>menu.</em></h2>
@@ -310,7 +310,7 @@ export function contactPage() {
           <div><dt>Volg ons</dt><dd><a href="https://www.instagram.com/madeswarungamsterdam/" target="_blank" rel="noreferrer">@madeswarungamsterdam</a></dd></div>
         </dl>
       </div>
-      <figure class="page-hero-photo">${img({ name: 'facade', alt: "Gevel van Made's Warung met planten en rood uithangbord", sizes: '(max-width: 900px) 100vw, 45vw', priority: true })}</figure>
+      <figure class="page-hero-photo">${img({ name: 'team-facade', alt: "Het team van Made's Warung voor de gevel, met het logo-uithangbord op de ramen", sizes: '(max-width: 900px) 100vw, 45vw', priority: true })}</figure>
     </section>
     <section class="photo-strip section" aria-label="Sfeer bij Made's Warung">
       <figure class="reveal">${img({ name: 'team-counter', alt: "Het lachende team achter de toonbank", sizes: '(max-width: 760px) 100vw, 50vw' })}</figure>
@@ -333,7 +333,7 @@ export function jobsPage() {
         <a class="btn btn-ink" href="mailto:${MAIL}?subject=Sollicitatie Made's Warung">Stuur ons een berichtje</a>
         <p class="jobs-note">Vermeld je naam en iets over jezelf — we nemen zo snel mogelijk contact met je op.</p>
       </div>
-      <figure class="page-hero-photo">${img({ name: 'cook-sauce', alt: "Kok aan het werk in de keuken van Made's Warung", sizes: '(max-width: 900px) 100vw, 45vw', priority: true })}</figure>
+      <figure class="page-hero-photo">${img({ name: 'staff-smile', alt: "Lachend teamlid van Made's Warung achter de toonbank", sizes: '(max-width: 900px) 100vw, 45vw', priority: true })}</figure>
     </section>
   `, 'inner-page')
 }
