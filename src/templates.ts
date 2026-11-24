@@ -114,7 +114,7 @@ export function homePage() {
         </dl>
       </div>
       <div class="hero-media">
-        <figure class="hero-main">${img({ name: 'plate-wood', alt: "Nasi campur met saté lilit, rendang, groenten en sambal op een houten tafel", sizes: '(max-width: 900px) 100vw, 42vw', priority: true })}</figure>
+        <figure class="hero-main">${img({ name: 'plate-styled', alt: "Nasi campur met saté lilit, rendang, groenten en sambal op een houten tafel", sizes: '(max-width: 900px) 100vw, 42vw', priority: true })}</figure>
         <figure class="hero-inset">${img({ name: 'chef-counter', alt: "Kok achter de vitrine van Made's Warung", sizes: '(max-width: 900px) 45vw, 18vw' })}</figure>
       </div>
     </section>
