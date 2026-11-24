@@ -274,7 +274,7 @@ export function cateringPage() {
         <p>Wij brengen alles in rechauds, bouwen het buffet op en halen de materialen de volgende dag weer op.</p>
         <a class="btn btn-ink" href="mailto:${MAIL}?subject=Cateringaanvraag">Vraag catering aan</a>
       </div>
-      <figure class="page-hero-photo">${img({ name: 'wok-chicken', alt: "Kok roert glanzende ketjap-kip in de wok voor catering", sizes: '(max-width: 900px) 100vw, 55vw', priority: true })}</figure>
+      <figure class="page-hero-photo">${img({ name: 'plate-serve-tray', alt: "Bord wordt rijkelijk gevuld direct vanuit de vitrine, voor catering op maat", sizes: '(max-width: 900px) 100vw, 55vw', priority: true })}</figure>
     </section>
     <section class="section">
       <h2 class="section-title reveal">Catering <em>menu.</em></h2>
