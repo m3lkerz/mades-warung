@@ -170,6 +170,8 @@ p { text-wrap: pretty; }
 .service-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin: -8px 0 32px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
 .service-tags li { padding: 0; }
 .service-tags li:not(:last-child)::after { content: '·'; margin: 0 10px; color: var(--terracotta); }
+.service-tags a { color: var(--terracotta); text-decoration: none; border-bottom: 1px solid transparent; }
+.service-tags a:hover { border-bottom-color: var(--terracotta); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
 .hero-facts { display: grid; grid-template-columns: repeat(3, auto); gap: 32px; justify-content: start; border-top: 1px solid var(--line); padding-top: 22px; }
 .hero-facts dt { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }

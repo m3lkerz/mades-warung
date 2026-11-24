@@ -102,7 +102,7 @@ export function homePage() {
         <p class="eyebrow">Authentiek Balinees-Indonesisch · Amsterdam-Zuid</p>
         <h1>Bali, <em>opgeschept</em> in Amsterdam.</h1>
         <p class="hero-lead">Huisgemaakte bumbu's, verse ingrediënten en familierecepten uit Kuta. Kies aan de toonbank, eet bij ons of neem mee.</p>
-        <ul class="service-tags" aria-label="Services"><li>Take-away</li><li>Dine-in</li><li>Delivery</li><li>Catering</li></ul>
+        <ul class="service-tags" aria-label="Services"><li>Take-away</li><li>Eten bij ons</li><li><a href="https://www.ubereats.com/nl/store/mades-warung-amsterdam-zuid/CmxJIPsET4O4yfTZzgu-jg" target="_blank" rel="noreferrer">Bezorging via Uber Eats</a></li><li>Catering</li></ul>
         <div class="hero-actions">
           <a class="btn btn-ink" href="${B}/menu">Bekijk het menu</a>
           <a class="btn btn-line" href="${MAPS}" target="_blank" rel="noreferrer">Route</a>
@@ -215,7 +215,7 @@ export function menuPage() {
         <h1>Ons <em>menu</em></h1>
         <p>Van Nasi Campur tot Balinese streetfood. Kies aan de toonbank wat bij je past.</p>
       </div>
-      <figure class="page-hero-photo">${img({ name: 'plate-wood2', alt: "Nasi campur met saté lilit en sambal op een houten tafel", sizes: '(max-width: 900px) 100vw, 55vw', priority: true, cls: 'photo-warm' })}</figure>
+      <figure class="page-hero-photo">${img({ name: 'plate-nasi-campur', alt: "Nasi campur met rendang, saté lilit, sambal en huisgemaakte sides op een houten tafel", sizes: '(max-width: 900px) 100vw, 55vw', priority: true })}</figure>
     </section>
     <section class="menu-layout section">
       <aside class="menu-side">
