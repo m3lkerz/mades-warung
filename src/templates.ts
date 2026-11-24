@@ -33,7 +33,7 @@ export function header(activePath: string) {
     <a class="skip-link" href="#main">Naar de inhoud</a>
     <header class="site-header" data-header>
       <a class="brand" href="${B}/" aria-label="Made's Warung Amsterdam, home">
-        <img src="${B}/assets/mades-logo.png" width="108" height="74" alt="Made's Warung Amsterdam" />
+        <span class="brand-mark">Made's<em>Warung</em></span>
       </a>
       <nav class="desktop-nav" aria-label="Hoofdnavigatie">${navLinks(activePath)}</nav>
       <p class="open-status"><span class="dot" aria-hidden="true"></span><span data-open-text>Wo t/m ma · 12:00–20:00</span></p>
@@ -215,7 +215,7 @@ export function menuPage() {
         <h1>Ons <em>menu</em></h1>
         <p>Van Nasi Campur tot Balinese streetfood. Kies aan de toonbank wat bij je past.</p>
       </div>
-      <figure class="page-hero-photo">${img({ name: 'plate-wood2', alt: "Nasi campur met saté lilit en sambal op een houten tafel", sizes: '(max-width: 900px) 100vw, 55vw', priority: true })}</figure>
+      <figure class="page-hero-photo">${img({ name: 'plate-wood2', alt: "Nasi campur met saté lilit en sambal op een houten tafel", sizes: '(max-width: 900px) 100vw, 55vw', priority: true, cls: 'photo-warm' })}</figure>
     </section>
     <section class="menu-layout section">
       <aside class="menu-side">
