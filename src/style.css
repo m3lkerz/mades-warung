@@ -143,6 +143,13 @@ p { text-wrap: pretty; }
 .site-header.is-scrolled { border-bottom-color: var(--line); }
 .brand img { width: 92px; height: auto; }
 .brand { display: flex; align-items: center; text-decoration: none; }
+
+@keyframes logoSpinIn {
+  0% { opacity: 0; transform: rotate(-220deg) scale(0.35); }
+  65% { opacity: 1; transform: rotate(12deg) scale(1.1); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+.logo-intro { animation: logoSpinIn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; transform-origin: 50% 50%; }
 .desktop-nav { display: flex; gap: 30px; margin-right: auto; }
 .desktop-nav a { font-size: 15px; font-weight: 600; text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; }
 .desktop-nav a:hover, .desktop-nav a[aria-current='page'] { border-bottom-color: var(--terracotta); }
@@ -402,6 +409,29 @@ p { text-wrap: pretty; }
 /* Reveal */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Staggered reveal for repeating groups — gentle cascade instead of popping together */
+.sig-list li.reveal:nth-child(1) { transition-delay: 0.03s; }
+.sig-list li.reveal:nth-child(2) { transition-delay: 0.1s; }
+.sig-list li.reveal:nth-child(3) { transition-delay: 0.17s; }
+.sig-list li.reveal:nth-child(4) { transition-delay: 0.24s; }
+.sig-list li.reveal:nth-child(5) { transition-delay: 0.31s; }
+.gallery-grid figure.reveal:nth-child(1) { transition-delay: 0s; }
+.gallery-grid figure.reveal:nth-child(2) { transition-delay: 0.08s; }
+.gallery-grid figure.reveal:nth-child(3) { transition-delay: 0.16s; }
+.gallery-grid figure.reveal:nth-child(4) { transition-delay: 0.1s; }
+.gallery-grid figure.reveal:nth-child(5) { transition-delay: 0.22s; }
+.cater-grid .cater-card.reveal:nth-child(1) { transition-delay: 0s; }
+.cater-grid .cater-card.reveal:nth-child(2) { transition-delay: 0.08s; }
+.cater-grid .cater-card.reveal:nth-child(3) { transition-delay: 0.16s; }
+.cater-grid .cater-card.reveal:nth-child(4) { transition-delay: 0.24s; }
+.how-steps li.reveal:nth-child(1) { transition-delay: 0s; }
+.how-steps li.reveal:nth-child(2) { transition-delay: 0.1s; }
+.how-steps li.reveal:nth-child(3) { transition-delay: 0.2s; }
+
+/* Page transition — soft cross-fade instead of a hard cut between routes */
+#app { transition: opacity 0.22s var(--ease); }
+#app.is-transitioning { opacity: 0; transition: none; }
 
 /* Responsive */
 @media (max-width: 1100px) {

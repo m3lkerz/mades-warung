@@ -128,7 +128,18 @@ function initReveals() {
   targets.forEach(target => observer.observe(target))
 }
 
+let logoIntroPlayed = false
+function initLogoIntro() {
+  if (logoIntroPlayed) return
+  logoIntroPlayed = true
+  const logo = document.querySelector<HTMLElement>('.brand img')
+  if (!logo || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  logo.classList.add('logo-intro')
+  logo.addEventListener('animationend', () => logo.classList.remove('logo-intro'), { once: true })
+}
+
 function render(options: { scrollToTop?: boolean } = {}) {
+  app.classList.add('is-transitioning')
   const path = normalizePath(window.location.pathname)
   const renderPage = routes[path] ?? notFoundPage
   app.innerHTML = renderPage()
@@ -140,6 +151,7 @@ function render(options: { scrollToTop?: boolean } = {}) {
   initHeaderScroll()
   initReveals()
   if (options.scrollToTop !== false) window.scrollTo({ top: 0, behavior: 'instant' })
+  requestAnimationFrame(() => app.classList.remove('is-transitioning'))
 }
 
 document.addEventListener('click', event => {
@@ -166,3 +178,4 @@ if (app.dataset.route === initialPath) {
 } else {
   render({ scrollToTop: false })
 }
+initLogoIntro()
