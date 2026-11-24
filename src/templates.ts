@@ -222,7 +222,6 @@ export function menuPage() {
         <nav class="menu-jump" aria-label="Menucategorieën">
           ${menuSections.map((s, i) => `<a href="#menu-${i}">${s.title}</a>`).join('')}
         </nav>
-        <figure class="menu-side-photo">${img({ name: 'sate-grill', alt: "Saté op de houtskoolgrill", sizes: '220px' })}</figure>
       </aside>
       <div class="menu-sections">
         ${menuSections.map((s, i) => `
