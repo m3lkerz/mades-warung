@@ -76,56 +76,67 @@ function initMobileMenu() {
     const open = toggle.getAttribute('aria-expanded') === 'true'
     toggle.setAttribute('aria-expanded', String(!open))
     toggle.textContent = open ? 'Menu' : 'Sluiten'
-    const h = document.querySelector<HTMLElement>('[data-header]')?.offsetHeight ?? 72
-    document.documentElement.style.setProperty('--header-h', `${h}px`)
+    syncHeaderHeight()
     nav.hidden = open
     document.body.classList.toggle('menu-open', !open)
   })
 }
 
 function initOpenStatus() {
-  const el = document.querySelector<HTMLElement>('.open-status')
-  const text = el?.querySelector<HTMLElement>('[data-open-text]')
-  if (!el || !text) return
+  const nodes = document.querySelectorAll<HTMLElement>('.open-status')
+  if (!nodes.length) return
   const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Amsterdam' }))
   const day = now.getDay() // 2 = dinsdag
   const mins = now.getHours() * 60 + now.getMinutes()
   const open = day !== 2 && mins >= 720 && mins < 1200
-  el.classList.toggle('is-open', open)
-  el.classList.toggle('is-closed', !open)
-  if (open) text.textContent = 'Nu open · tot 20:00'
-  else if (day !== 2 && mins < 720) text.textContent = 'Vandaag open vanaf 12:00'
-  else if (day === 1 || day === 2) text.textContent = 'Gesloten · woensdag weer open'
-  else text.textContent = 'Gesloten · morgen vanaf 12:00'
+  let text = 'Gesloten · morgen vanaf 12:00'
+  if (open) text = 'Nu open · tot 20:00'
+  else if (day !== 2 && mins < 720) text = 'Vandaag open vanaf 12:00'
+  else if (day === 1 || day === 2) text = 'Gesloten · woensdag weer open'
+  nodes.forEach(el => {
+    el.classList.toggle('is-open', open)
+    el.classList.toggle('is-closed', !open)
+    const span = el.querySelector<HTMLElement>('[data-open-text]')
+    if (span) span.textContent = text
+  })
 }
 
+let headerScrollBound = false
+function syncHeaderHeight() {
+  const h = document.querySelector<HTMLElement>('[data-header]')?.offsetHeight ?? 72
+  document.documentElement.style.setProperty('--header-h', `${h}px`)
+}
 function initHeaderScroll() {
-  const headerEl = document.querySelector<HTMLElement>('[data-header]')
-  if (!headerEl) return
-  const onScroll = () => headerEl.classList.toggle('is-scrolled', window.scrollY > 8)
+  syncHeaderHeight()
+  if (headerScrollBound) return
+  headerScrollBound = true
+  const onScroll = () => document.querySelector<HTMLElement>('[data-header]')?.classList.toggle('is-scrolled', window.scrollY > 8)
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', syncHeaderHeight, { passive: true })
 }
 
+let revealObserver: IntersectionObserver | null = null
 function initReveals() {
   const targets = document.querySelectorAll<HTMLElement>('.reveal')
+  revealObserver?.disconnect()
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     targets.forEach(target => target.classList.add('is-visible'))
     return
   }
 
-  const observer = new IntersectionObserver(
+  revealObserver = new IntersectionObserver(
     entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible')
-          observer.unobserve(entry.target)
+          revealObserver?.unobserve(entry.target)
         }
       })
     },
     { threshold: 0.12, rootMargin: '0px 0px -40px' },
   )
-  targets.forEach(target => observer.observe(target))
+  targets.forEach(target => revealObserver!.observe(target))
 }
 
 let logoIntroPlayed = false
@@ -155,6 +166,7 @@ function render(options: { scrollToTop?: boolean } = {}) {
 }
 
 document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
   const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href]')
   if (!link) return
   const url = new URL(link.href, window.location.href)
@@ -162,6 +174,7 @@ document.addEventListener('click', event => {
   const target = normalizePath(url.pathname)
   if (!(target in routes)) return
   event.preventDefault()
+  if (target === normalizePath(window.location.pathname)) return
   window.history.pushState({}, '', url.pathname)
   render()
 })

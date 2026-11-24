@@ -23,3 +23,6 @@ artifacts
 *.njsproj
 *.sln
 *.sw?
+.omc/
+.agy-result.json
+*.claude-result.json

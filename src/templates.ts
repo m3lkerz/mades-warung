@@ -6,15 +6,19 @@ const MAPS = 'https://maps.google.com/?q=Cornelis+Krusemanstraat+3+Amsterdam'
 const TEL = 'tel:+31203704231'
 const MAIL = 'madeswarungamsterdam@gmail.com'
 
-type Img = { name: string; alt: string; sizes?: string; priority?: boolean; cls?: string }
+type Img = { name: string; alt: string; sizes?: string; priority?: boolean; eager?: boolean; cls?: string }
 
 const PORTRAIT = { w: 1600, h: 2413 }
 const LANDSCAPE = { w: 1600, h: 1061 }
 const landscapes = new Set(['bainmarie-color', 'vitrine-color', 'team-counter', 'interior-view', 'terrace-sign', 'counter', 'team-facade', 'staff-smile'])
 
-function img({ name, alt, sizes = '(max-width: 760px) 100vw, 50vw', priority = false, cls = '' }: Img) {
+function img({ name, alt, sizes = '(max-width: 760px) 100vw, 50vw', priority = false, eager = false, cls = '' }: Img) {
   const d = landscapes.has(name) ? LANDSCAPE : PORTRAIT
-  return `<img${cls ? ` class="${cls}"` : ''} src="${B}/assets/photos/${name}.webp" srcset="${B}/assets/photos/${name}-sm.webp 800w, ${B}/assets/photos/${name}.webp 1600w" sizes="${sizes}" alt="${alt}" width="${d.w}" height="${d.h}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`
+  const loadingAttr = priority ? 'fetchpriority="high"' : eager ? '' : 'loading="lazy"'
+  return `<img${cls ? ` class="${cls}"` : ''} src="${B}/assets/photos/${name}.webp" srcset="${B}/assets/photos/${name}-sm.webp 800w, ${B}/assets/photos/${name}.webp 1600w" sizes="${sizes}" alt="${alt}" width="${d.w}" height="${d.h}" ${loadingAttr} decoding="async" />`
+}
+function heroFigureClass(name: string) {
+  return landscapes.has(name) ? 'page-hero-photo is-landscape' : 'page-hero-photo'
 }
 
 const navItems = [
@@ -41,7 +45,7 @@ export function header(activePath: string) {
       <nav class="mobile-nav" id="mobile-nav" aria-label="Mobiele navigatie" hidden>
         <a href="${B}/" ${activePath === '/' ? 'aria-current="page"' : ''}>Home</a>
         ${navLinks(activePath)}
-        <p>Woensdag t/m maandag, 12:00–20:00<br>Dinsdag gesloten</p>
+        <p class="open-status open-status-mobile"><span class="dot" aria-hidden="true"></span><span data-open-text>Wo t/m ma · 12:00–20:00</span></p>
       </nav>
     </header>
   `
@@ -115,7 +119,7 @@ export function homePage() {
       </div>
       <div class="hero-media">
         <figure class="hero-main">${img({ name: 'plate-styled', alt: "Nasi campur met saté lilit, rendang, groenten en sambal op een houten tafel", sizes: '(max-width: 900px) 100vw, 42vw', priority: true })}</figure>
-        <figure class="hero-inset">${img({ name: 'chef-counter', alt: "Kok achter de vitrine van Made's Warung", sizes: '(max-width: 900px) 45vw, 18vw' })}</figure>
+        <figure class="hero-inset">${img({ name: 'chef-counter', alt: "Kok achter de vitrine van Made's Warung", sizes: '(max-width: 900px) 45vw, 18vw', eager: true })}</figure>
       </div>
     </section>
 
@@ -228,7 +232,7 @@ export function menuPage() {
           <section class="menu-cat reveal" id="menu-${i}">
             <header><h2>${s.title}</h2>${s.note ? `<p>${s.note}</p>` : ''}</header>
             <ul>
-              ${s.items.map(it => `<li><div class="mi-row"><h3>${it.name}</h3><span class="mi-dots" aria-hidden="true"></span>${it.price ? `<strong>${it.price}</strong>` : ''}</div>${it.description ? `<p>${it.description}</p>` : ''}</li>`).join('')}
+              ${s.items.map(it => `<li><div class="mi-row"><h3>${it.name}</h3>${it.price ? `<span class="mi-dots" aria-hidden="true"></span><strong>${it.price}</strong>` : ''}</div>${it.description ? `<p>${it.description}</p>` : ''}</li>`).join('')}
             </ul>
           </section>`).join('')}
         <p class="menu-disclaimer">Prijzen en beschikbaarheid kunnen wijzigen. Vraag ons team naar allergenen en de gerechten van vandaag.</p>
@@ -305,11 +309,11 @@ export function contactPage() {
         <dl class="contact-list">
           <div><dt>Adres</dt><dd><a href="${MAPS}" target="_blank" rel="noreferrer">Cornelis Krusemanstraat 3<br>1075 NB Amsterdam</a></dd></div>
           <div><dt>Open</dt><dd>Woensdag t/m maandag, 12:00–20:00<br>Dinsdag gesloten</dd></div>
-          <div><dt>Contact</dt><dd><a href="${TEL}">(020) 370 42 31</a><br><a href="mailto:${MAIL}">${MAIL}</a></dd></div>
+          <div><dt>Contact</dt><dd><a href="${TEL}">020 370 42 31</a><br><a href="mailto:${MAIL}">${MAIL}</a></dd></div>
           <div><dt>Volg ons</dt><dd><a href="https://www.instagram.com/madeswarungamsterdam/" target="_blank" rel="noreferrer">@madeswarungamsterdam</a></dd></div>
         </dl>
       </div>
-      <figure class="page-hero-photo">${img({ name: 'team-facade', alt: "Het team van Made's Warung voor de gevel, met het logo-uithangbord op de ramen", sizes: '(max-width: 900px) 100vw, 45vw', priority: true })}</figure>
+      <figure class="${heroFigureClass('team-facade')}">${img({ name: 'team-facade', alt: "Het team van Made's Warung voor de gevel, met het logo-uithangbord op de ramen", sizes: '(max-width: 900px) 100vw, 45vw', priority: true })}</figure>
     </section>
     <section class="photo-strip section" aria-label="Sfeer bij Made's Warung">
       <figure class="reveal">${img({ name: 'team-counter', alt: "Het lachende team achter de toonbank", sizes: '(max-width: 760px) 100vw, 50vw' })}</figure>
@@ -329,10 +333,10 @@ export function jobsPage() {
         <p>We zijn een klein familiebedrijf en zoeken mensen die hun input willen delen nu ons restaurant steeds drukker wordt. Enige affiniteit met de Indonesische keuken is een pré.</p>
         <h2 class="jobs-sub">Wij bieden</h2>
         <ul class="ticks"><li>Passend salaris</li><li>Flexibele werkuren</li><li>Een leuke, frisse werkomgeving</li></ul>
-        <a class="btn btn-ink" href="mailto:${MAIL}?subject=Sollicitatie Made's Warung">Stuur ons een berichtje</a>
+        <a class="btn btn-ink" href="mailto:${MAIL}?subject=${encodeURIComponent("Sollicitatie Made's Warung")}">Stuur ons een berichtje</a>
         <p class="jobs-note">Vermeld je naam en iets over jezelf — we nemen zo snel mogelijk contact met je op.</p>
       </div>
-      <figure class="page-hero-photo">${img({ name: 'staff-smile', alt: "Lachend teamlid van Made's Warung achter de toonbank", sizes: '(max-width: 900px) 100vw, 45vw', priority: true })}</figure>
+      <figure class="${heroFigureClass('staff-smile')}">${img({ name: 'staff-smile', alt: "Lachend teamlid van Made's Warung achter de toonbank", sizes: '(max-width: 900px) 100vw, 45vw', priority: true })}</figure>
     </section>
   `, 'inner-page')
 }
