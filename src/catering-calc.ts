@@ -138,6 +138,9 @@ export function initCateringCalculator(): void {
   const root = document.querySelector<HTMLElement>('[data-cater-calc]')
   if (!root) return
 
+  // Enter in een invoerveld mag de pagina niet herladen (invoer zou in de URL belanden)
+  root.querySelector('form')?.addEventListener('submit', event => event.preventDefault())
+
   const rangeEl = root.querySelector<HTMLInputElement>('#calc-guests')
   const numEl = root.querySelector<HTMLInputElement>('#calc-guests-num')
   const guestsOut = root.querySelector<HTMLElement>('[data-calc-guests-out]')

@@ -58,12 +58,12 @@ export function footer() {
     <footer class="site-footer">
       <div class="footer-top">
         <p class="footer-sign">Selamat <em>makan.</em></p>
-        <a class="btn btn-sun" href="${MAPS}" target="_blank" rel="noreferrer">Route naar de warung</a>
+        <a class="btn btn-sun" href="${MAPS}" target="_blank" rel="noopener noreferrer">Route naar de warung</a>
       </div>
       <div class="footer-grid">
         <div>
           <h2>Adres</h2>
-          <a href="${MAPS}" target="_blank" rel="noreferrer">Cornelis Krusemanstraat 3<br>1075 NB Amsterdam</a>
+          <a href="${MAPS}" target="_blank" rel="noopener noreferrer">Cornelis Krusemanstraat 3<br>1075 NB Amsterdam</a>
         </div>
         <div>
           <h2>Open</h2>
@@ -73,7 +73,7 @@ export function footer() {
           <h2>Contact</h2>
           <a href="${TEL}">020 370 42 31</a>
           <a href="mailto:${MAIL}">E-mail ons</a>
-          <a href="https://www.instagram.com/madeswarungamsterdam/" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://www.instagram.com/madeswarungamsterdam/" target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
         <div>
           <h2>Pagina's</h2>
@@ -83,7 +83,7 @@ export function footer() {
       <div class="footer-bottom">
         <span>© Made's Warung Amsterdam</span>
         <span>Geen reserveringen, loop gerust binnen.</span>
-        <span>Foto's: <a href="https://kayadelarambeljephotography.pixieset.com/" target="_blank" rel="noreferrer">Kaya de la Rambelje</a></span>
+        <span>Foto's: <a href="https://kayadelarambeljephotography.pixieset.com/" target="_blank" rel="noopener noreferrer">Kaya de la Rambelje</a></span>
       </div>
     </footer>
   `
@@ -108,10 +108,10 @@ export function homePage() {
         <p class="eyebrow">Authentiek Balinees-Indonesisch · Amsterdam-Zuid</p>
         <h1>Bali, <em>opgeschept</em> in Amsterdam.</h1>
         <p class="hero-lead">Huisgemaakte bumbu's, verse ingrediënten en familierecepten uit Kuta. Kies aan de toonbank, eet bij ons of neem mee.</p>
-        <ul class="service-tags" aria-label="Services"><li>Take-away</li><li>Eten bij ons</li><li><a href="${UBER}" target="_blank" rel="noreferrer">Bezorging via Uber Eats</a></li><li>Catering</li></ul>
+        <ul class="service-tags" aria-label="Services"><li>Take-away</li><li>Eten bij ons</li><li><a href="${UBER}" target="_blank" rel="noopener noreferrer">Bezorging via Uber Eats</a></li><li>Catering</li></ul>
         <div class="hero-actions">
           <a class="btn btn-ink" href="${B}/menu">Bekijk het menu</a>
-          <a class="btn btn-line" href="${MAPS}" target="_blank" rel="noreferrer">Route</a>
+          <a class="btn btn-line" href="${MAPS}" target="_blank" rel="noopener noreferrer">Route</a>
         </div>
         <dl class="hero-facts">
           <div><dt>Open</dt><dd>12:00–20:00<br>Dinsdag gesloten</dd></div>
@@ -203,7 +203,7 @@ export function homePage() {
         <h2>Loop binnen, kies aan de <em>toonbank.</em></h2>
         <p>Wij zijn een kleinschalig Indonesisch afhaalrestaurant. Omdat we gelimiteerde plekken hebben, nemen we geen reserveringen aan.</p>
         <dl>
-          <div><dt>Adres</dt><dd><a href="${MAPS}" target="_blank" rel="noreferrer">Cornelis Krusemanstraat 3, 1075 NB Amsterdam</a></dd></div>
+          <div><dt>Adres</dt><dd><a href="${MAPS}" target="_blank" rel="noopener noreferrer">Cornelis Krusemanstraat 3, 1075 NB Amsterdam</a></dd></div>
           <div><dt>Open</dt><dd>Woensdag t/m maandag, 12:00–20:00</dd></div>
           <div><dt>Dicht</dt><dd>Dinsdag</dd></div>
           <div><dt>Bellen</dt><dd><a href="${TEL}">020 370 42 31</a></dd></div>
@@ -227,7 +227,7 @@ export function menuPage() {
         <dl class="menu-facts">
           <div><dt>Op de kaart</dt><dd>${menuSections.length} categorieën · ${totalItems} gerechten</dd></div>
           <div><dt>Prijzen</dt><dd>€ ${min} – € ${max}</dd></div>
-          <div><dt>Bestellen</dt><dd>Take-away · Eten bij ons · <a href="${UBER}" target="_blank" rel="noreferrer">Uber Eats ↗</a></dd></div>
+          <div><dt>Bestellen</dt><dd>Take-away · Eten bij ons · <a href="${UBER}" target="_blank" rel="noopener noreferrer">Uber Eats ↗</a></dd></div>
         </dl>
       </div>
       <figure class="page-hero-photo">${img({ name: 'plate-nasi-campur', alt: "Nasi campur met rendang, saté lilit, sambal en huisgemaakte sides op een houten tafel", sizes: '(max-width: 900px) 100vw, 55vw', priority: true })}</figure>
@@ -343,10 +343,10 @@ export function contactPage() {
         <h1>Kom <em>langs.</em></h1>
         <p>Geen reservering nodig. Kies je gerechten aan de toonbank, neem ze mee of eet bij ons.</p>
         <dl class="contact-list">
-          <div><dt>Adres</dt><dd><a href="${MAPS}" target="_blank" rel="noreferrer">Cornelis Krusemanstraat 3<br>1075 NB Amsterdam</a></dd></div>
+          <div><dt>Adres</dt><dd><a href="${MAPS}" target="_blank" rel="noopener noreferrer">Cornelis Krusemanstraat 3<br>1075 NB Amsterdam</a></dd></div>
           <div><dt>Open</dt><dd>Woensdag t/m maandag, 12:00–20:00<br>Dinsdag gesloten</dd></div>
           <div><dt>Contact</dt><dd><a href="${TEL}">020 370 42 31</a><br><a href="mailto:${MAIL}">${MAIL}</a></dd></div>
-          <div><dt>Volg ons</dt><dd><a href="https://www.instagram.com/madeswarungamsterdam/" target="_blank" rel="noreferrer">@madeswarungamsterdam</a></dd></div>
+          <div><dt>Volg ons</dt><dd><a href="https://www.instagram.com/madeswarungamsterdam/" target="_blank" rel="noopener noreferrer">@madeswarungamsterdam</a></dd></div>
         </dl>
       </div>
       <figure class="${heroFigureClass('team-facade')}">${img({ name: 'team-facade', alt: "Het team van Made's Warung voor de gevel, met het logo-uithangbord op de ramen", sizes: '(max-width: 900px) 100vw, 45vw', priority: true })}</figure>

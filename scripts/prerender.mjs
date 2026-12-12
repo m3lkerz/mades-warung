@@ -12,6 +12,8 @@ const executablePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Ch
 // Prerender zonder tijdgebonden status of testpad: de open-status wordt in de browser opnieuw berekend
 const neutralizeOpenStatus = page =>
   page.evaluate(() => {
+    document.documentElement.removeAttribute('style')
+    document.querySelector('.logo-intro')?.classList.remove('logo-intro')
     document.querySelectorAll('.open-status').forEach(el => {
       el.classList.remove('is-open', 'is-closed')
       const span = el.querySelector('[data-open-text]')
@@ -47,12 +49,14 @@ try {
   await neutralizeOpenStatus(missing)
   await missing.evaluate(() => {
     document.querySelector('link[rel="canonical"]')?.remove()
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(el => el.remove())
     const robots = document.createElement('meta')
     robots.name = 'robots'
     robots.content = 'noindex'
     document.head.appendChild(robots)
   })
-  await writeFile(join('dist', '404.html'), await missing.content(), 'utf8')
+  const missingHtml = (await missing.content()).replaceAll('definitely-missing', '404')
+  await writeFile(join('dist', '404.html'), missingHtml, 'utf8')
   await missing.close()
   console.log('Prerendered 404 -> dist/404.html')
 } finally {
