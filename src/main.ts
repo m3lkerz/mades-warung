@@ -257,9 +257,12 @@ function initLogoIntro() {
   logo.addEventListener('animationend', () => logo.classList.remove('logo-intro'), { once: true })
 }
 
+let renderedPath = normalizePath(window.location.pathname)
+
 function render(options: { scrollToTop?: boolean } = {}) {
   app.classList.add('is-transitioning')
   const path = normalizePath(window.location.pathname)
+  renderedPath = path
   const { lang, route } = parseRoute(path)
   const renderPage = routes[route] ?? notFoundPage
   app.innerHTML = renderPage(lang)
@@ -290,7 +293,11 @@ document.addEventListener('click', event => {
   render()
 })
 
-window.addEventListener('popstate', () => render())
+// Een ankerlink (#menu-2) geeft ook een popstate, maar de pagina blijft dezelfde: dan niet opnieuw opbouwen
+window.addEventListener('popstate', () => {
+  if (normalizePath(window.location.pathname) === renderedPath) return
+  render()
+})
 
 const initialPath = normalizePath(window.location.pathname)
 if (app.dataset.route === initialPath) {
