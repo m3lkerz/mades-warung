@@ -12,7 +12,7 @@ import { altLang, formatPrice, makeT, routePath, type Lang } from './lang'
 
 const B = import.meta.env.BASE_URL.replace(/\/$/, '')
 
-const MAPS = 'https://maps.google.com/?q=Cornelis+Krusemanstraat+3+Amsterdam'
+const MAPS = 'https://maps.app.goo.gl/E3LDdzzXj1v4bcmn7'
 const TEL = 'tel:+31203704231'
 const MAIL = 'madeswarungamsterdam@gmail.com'
 const UBER = 'https://www.ubereats.com/nl/store/mades-warung-amsterdam-zuid/CmxJIPsET4O4yfTZzgu-jg'
