@@ -84,7 +84,7 @@
         </aside>
       </div>
     </section>
-  `}function d(){let e=document.querySelector(`[data-cater-calc]`);if(!e)return;let i=e.querySelector(`#calc-guests`),u=e.querySelector(`#calc-guests-num`),d=e.querySelector(`[data-calc-guests-out]`),f=e.querySelector(`[data-calc-small-warn]`),p=e.querySelector(`#calc-vega`),m=e.querySelector(`#calc-date`),h=e.querySelector(`[data-calc-tue-warn]`),g=e.querySelector(`input[name="dessert"]`),_=e.querySelector(`input[name="tableware"]`),v=e.querySelector(`#calc-location`),y=e.querySelector(`#calc-diet`),b=e.querySelector(`[data-calc-total]`),x=e.querySelector(`[data-calc-sub]`),S=e.querySelector(`[data-calc-breakdown]`),C=e.querySelector(`[data-calc-mailto]`),w=e.querySelector(`[data-calc-copy]`),T=e.querySelector(`[data-calc-copied]`);if(!i||!u||!p||!m||!g||!_||!v||!y||!b||!x||!S||!C||!w)return;let E=t.slice(0,3).map(e=>({title:e.title,price:o(e.price)})),D={title:t[3].title,price:o(t[3].price)},O=o(r[0].price),k=o(n.price),A=``,j=`Cateringaanvraag`,M=(e,t,n)=>Math.max(t,Math.min(n,Math.round(e||0))),N=t=>{let r=Number(t===`num`?u.value:i.value),o=M(r,10,250);t!==`range`&&(i.value=String(Math.min(150,o))),t!==`num`&&(u.value=String(o));let w=M(Number(p.value),0,o);p.max=String(o),Number(p.value)!==w&&(p.value=String(w));let T=o-w,N=Number(e.querySelector(`input[name="menu"]:checked`)?.value??1),P=E[N]??E[1],F=g.checked,I=_.checked,L=T*P.price,R=w*D.price,z=F?o*O:0,B=I?o*k:0,V=L+R+z+B,H=V/1.09,U=o>0?V/o:0;d&&(d.textContent=`${o} personen`),f&&(f.hidden=o>=20),h&&(h.hidden=!c(m.value)),b.textContent=s(V),x.textContent=`incl. 9% btw · ${s(H)} excl. btw · gem. ${s(U)} p.p.`;let W=[];T>0&&W.push(`<div><dt>${T}× ${P.title}</dt><dd>${s(L)}</dd></div>`),w>0&&W.push(`<div><dt>${w}× ${D.title}</dt><dd>${s(R)}</dd></div>`),F&&W.push(`<div><dt>${o}× Toetje</dt><dd>${s(z)}</dd></div>`),I&&W.push(`<div><dt>${o}× Borden &amp; bestek</dt><dd>${s(B)}</dd></div>`),S.innerHTML=W.join(``);let G=l(m.value),K=v.value.trim()||`Amsterdam (nog te bevestigen)`,q=y.value.trim()||`geen bijzonderheden`;j=`Cateringaanvraag ${o} personen — ${m.value||`datum in overleg`}`,A=[`Hoi Made's Warung,`,``,`Graag ontvangen wij een voorstel voor de volgende aanvraag:`,`- Aantal personen: ${o} (${T>0?`${T}× ${P.title}`:``}${T>0&&w>0?`, `:``}${w>0?`${w}× ${D.title}`:``})`,`- Toetjes: ${F?`ja (${o}× Spekkoek / Dadar Gulung)`:`nee`}`,`- Borden & bestek: ${I?`ja, graag via jullie (${o}× ${n.price})`:`niet nodig`}`,`- Gewenste datum: ${G}${c(m.value)?` (let op: dinsdag)`:``}`,`- Locatie: ${K}`,`- Dieetwensen / allergieën: ${q}`,`- Richtprijs via website: ${s(V)} incl. 9% btw (${s(H)} excl. btw)`,``,`Gewenste bezorg-/ophaaltijd en eventuele opmerkingen:`,``,`Groet,`].join(`
+  `}function d(){let e=document.querySelector(`[data-cater-calc]`);if(!e)return;e.querySelector(`form`)?.addEventListener(`submit`,e=>e.preventDefault());let i=e.querySelector(`#calc-guests`),u=e.querySelector(`#calc-guests-num`),d=e.querySelector(`[data-calc-guests-out]`),f=e.querySelector(`[data-calc-small-warn]`),p=e.querySelector(`#calc-vega`),m=e.querySelector(`#calc-date`),h=e.querySelector(`[data-calc-tue-warn]`),g=e.querySelector(`input[name="dessert"]`),_=e.querySelector(`input[name="tableware"]`),v=e.querySelector(`#calc-location`),y=e.querySelector(`#calc-diet`),b=e.querySelector(`[data-calc-total]`),x=e.querySelector(`[data-calc-sub]`),S=e.querySelector(`[data-calc-breakdown]`),C=e.querySelector(`[data-calc-mailto]`),w=e.querySelector(`[data-calc-copy]`),T=e.querySelector(`[data-calc-copied]`);if(!i||!u||!p||!m||!g||!_||!v||!y||!b||!x||!S||!C||!w)return;let E=t.slice(0,3).map(e=>({title:e.title,price:o(e.price)})),D={title:t[3].title,price:o(t[3].price)},O=o(r[0].price),k=o(n.price),A=``,j=`Cateringaanvraag`,M=(e,t,n)=>Math.max(t,Math.min(n,Math.round(e||0))),N=t=>{let r=Number(t===`num`?u.value:i.value),o=M(r,10,250);t!==`range`&&(i.value=String(Math.min(150,o))),t!==`num`&&(u.value=String(o));let w=M(Number(p.value),0,o);p.max=String(o),Number(p.value)!==w&&(p.value=String(w));let T=o-w,N=Number(e.querySelector(`input[name="menu"]:checked`)?.value??1),P=E[N]??E[1],F=g.checked,I=_.checked,L=T*P.price,R=w*D.price,z=F?o*O:0,B=I?o*k:0,V=L+R+z+B,H=V/1.09,U=o>0?V/o:0;d&&(d.textContent=`${o} personen`),f&&(f.hidden=o>=20),h&&(h.hidden=!c(m.value)),b.textContent=s(V),x.textContent=`incl. 9% btw · ${s(H)} excl. btw · gem. ${s(U)} p.p.`;let W=[];T>0&&W.push(`<div><dt>${T}× ${P.title}</dt><dd>${s(L)}</dd></div>`),w>0&&W.push(`<div><dt>${w}× ${D.title}</dt><dd>${s(R)}</dd></div>`),F&&W.push(`<div><dt>${o}× Toetje</dt><dd>${s(z)}</dd></div>`),I&&W.push(`<div><dt>${o}× Borden &amp; bestek</dt><dd>${s(B)}</dd></div>`),S.innerHTML=W.join(``);let G=l(m.value),K=v.value.trim()||`Amsterdam (nog te bevestigen)`,q=y.value.trim()||`geen bijzonderheden`;j=`Cateringaanvraag ${o} personen — ${m.value||`datum in overleg`}`,A=[`Hoi Made's Warung,`,``,`Graag ontvangen wij een voorstel voor de volgende aanvraag:`,`- Aantal personen: ${o} (${T>0?`${T}× ${P.title}`:``}${T>0&&w>0?`, `:``}${w>0?`${w}× ${D.title}`:``})`,`- Toetjes: ${F?`ja (${o}× Spekkoek / Dadar Gulung)`:`nee`}`,`- Borden & bestek: ${I?`ja, graag via jullie (${o}× ${n.price})`:`niet nodig`}`,`- Gewenste datum: ${G}${c(m.value)?` (let op: dinsdag)`:``}`,`- Locatie: ${K}`,`- Dieetwensen / allergieën: ${q}`,`- Richtprijs via website: ${s(V)} incl. 9% btw (${s(H)} excl. btw)`,``,`Gewenste bezorg-/ophaaltijd en eventuele opmerkingen:`,``,`Groet,`].join(`
 `),C.href=`mailto:${a}?subject=${encodeURIComponent(j)}&body=${encodeURIComponent(A)}`};i.addEventListener(`input`,()=>N(`range`)),u.addEventListener(`input`,()=>N(`num`)),p.addEventListener(`input`,()=>N()),m.addEventListener(`input`,()=>N()),g.addEventListener(`change`,()=>N()),_.addEventListener(`change`,()=>N()),v.addEventListener(`input`,()=>N()),y.addEventListener(`input`,()=>N()),e.querySelectorAll(`input[name="menu"]`).forEach(e=>e.addEventListener(`change`,()=>N())),w.addEventListener(`click`,async()=>{try{await navigator.clipboard.writeText(`${j}\n\n${A}`),T&&(T.textContent=`Aanvraagtekst gekopieerd — plak in je mail of WhatsApp.`)}catch{T&&(T.textContent=`Kopiëren lukt niet in deze browser — gebruik de knop "Open ingevulde aanvraagmail" of mail naar ${a}.`)}}),N(`range`)}var f=`/`.replace(/\/$/,``),p=`https://maps.google.com/?q=Cornelis+Krusemanstraat+3+Amsterdam`,m=`tel:+31203704231`,h=`madeswarungamsterdam@gmail.com`,g=`https://www.ubereats.com/nl/store/mades-warung-amsterdam-zuid/CmxJIPsET4O4yfTZzgu-jg`,_={w:1600,h:2413},v={w:1600,h:1061},y=new Set([`bainmarie-color`,`vitrine-color`,`team-counter`,`interior-view`,`terrace-sign`,`counter`,`team-facade`,`staff-smile`,`family-close`]);function b({name:e,alt:t,sizes:n=`(max-width: 760px) 100vw, 50vw`,priority:r=!1,eager:i=!1,cls:a=``}){let o=y.has(e)?v:_,s=r?`fetchpriority="high"`:i?``:`loading="lazy"`;return`<img${a?` class="${a}"`:``} src="${f}/assets/photos/${e}.webp" srcset="${f}/assets/photos/${e}-sm.webp 800w, ${f}/assets/photos/${e}.webp 1600w" sizes="${n}" alt="${t}" width="${o.w}" height="${o.h}" ${s} decoding="async" />`}function x(e){return y.has(e)?`page-hero-photo is-landscape`:`page-hero-photo`}var S=[[`Menu`,`/menu`],[`Ons verhaal`,`/our-story`],[`Catering`,`/catering`],[`Werken bij`,`/jobs`],[`Contact`,`/contact`]],C=e=>S.map(([t,n])=>`<a href="${f}${n}" ${e===n?`aria-current="page"`:``}>${t}</a>`).join(``);function w(e){return`
     <a class="skip-link" href="#main">Naar de inhoud</a>
     <header class="site-header" data-header>
@@ -104,12 +104,12 @@
     <footer class="site-footer">
       <div class="footer-top">
         <p class="footer-sign">Selamat <em>makan.</em></p>
-        <a class="btn btn-sun" href="${p}" target="_blank" rel="noreferrer">Route naar de warung</a>
+        <a class="btn btn-sun" href="${p}" target="_blank" rel="noopener noreferrer">Route naar de warung</a>
       </div>
       <div class="footer-grid">
         <div>
           <h2>Adres</h2>
-          <a href="${p}" target="_blank" rel="noreferrer">Cornelis Krusemanstraat 3<br>1075 NB Amsterdam</a>
+          <a href="${p}" target="_blank" rel="noopener noreferrer">Cornelis Krusemanstraat 3<br>1075 NB Amsterdam</a>
         </div>
         <div>
           <h2>Open</h2>
@@ -119,7 +119,7 @@
           <h2>Contact</h2>
           <a href="${m}">020 370 42 31</a>
           <a href="mailto:${h}">E-mail ons</a>
-          <a href="https://www.instagram.com/madeswarungamsterdam/" target="_blank" rel="noreferrer">Instagram</a>
+          <a href="https://www.instagram.com/madeswarungamsterdam/" target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
         <div>
           <h2>Pagina's</h2>
@@ -129,7 +129,7 @@
       <div class="footer-bottom">
         <span>© Made's Warung Amsterdam</span>
         <span>Geen reserveringen, loop gerust binnen.</span>
-        <span>Foto's: <a href="https://kayadelarambeljephotography.pixieset.com/" target="_blank" rel="noreferrer">Kaya de la Rambelje</a></span>
+        <span>Foto's: <a href="https://kayadelarambeljephotography.pixieset.com/" target="_blank" rel="noopener noreferrer">Kaya de la Rambelje</a></span>
       </div>
     </footer>
   `}function E(e,t,n=``){return`${w(e)}<main id="main" class="${n}">${t}</main>${T()}`}var D=[`Ayam Betutu`,`Daging Rendang`,`Saté Lilit`,`Gado Gado`,`Nasi Kuning`,`Sambal goreng telor`,`Soto Ayam`,`Pisang Goreng`,`Spekkoek`,`Tempé`],O=()=>`
@@ -143,10 +143,10 @@
         <p class="eyebrow">Authentiek Balinees-Indonesisch · Amsterdam-Zuid</p>
         <h1>Bali, <em>opgeschept</em> in Amsterdam.</h1>
         <p class="hero-lead">Huisgemaakte bumbu's, verse ingrediënten en familierecepten uit Kuta. Kies aan de toonbank, eet bij ons of neem mee.</p>
-        <ul class="service-tags" aria-label="Services"><li>Take-away</li><li>Eten bij ons</li><li><a href="${g}" target="_blank" rel="noreferrer">Bezorging via Uber Eats</a></li><li>Catering</li></ul>
+        <ul class="service-tags" aria-label="Services"><li>Take-away</li><li>Eten bij ons</li><li><a href="${g}" target="_blank" rel="noopener noreferrer">Bezorging via Uber Eats</a></li><li>Catering</li></ul>
         <div class="hero-actions">
           <a class="btn btn-ink" href="${f}/menu">Bekijk het menu</a>
-          <a class="btn btn-line" href="${p}" target="_blank" rel="noreferrer">Route</a>
+          <a class="btn btn-line" href="${p}" target="_blank" rel="noopener noreferrer">Route</a>
         </div>
         <dl class="hero-facts">
           <div><dt>Open</dt><dd>12:00–20:00<br>Dinsdag gesloten</dd></div>
@@ -238,7 +238,7 @@
         <h2>Loop binnen, kies aan de <em>toonbank.</em></h2>
         <p>Wij zijn een kleinschalig Indonesisch afhaalrestaurant. Omdat we gelimiteerde plekken hebben, nemen we geen reserveringen aan.</p>
         <dl>
-          <div><dt>Adres</dt><dd><a href="${p}" target="_blank" rel="noreferrer">Cornelis Krusemanstraat 3, 1075 NB Amsterdam</a></dd></div>
+          <div><dt>Adres</dt><dd><a href="${p}" target="_blank" rel="noopener noreferrer">Cornelis Krusemanstraat 3, 1075 NB Amsterdam</a></dd></div>
           <div><dt>Open</dt><dd>Woensdag t/m maandag, 12:00–20:00</dd></div>
           <div><dt>Dicht</dt><dd>Dinsdag</dd></div>
           <div><dt>Bellen</dt><dd><a href="${m}">020 370 42 31</a></dd></div>
@@ -254,7 +254,7 @@
         <dl class="menu-facts">
           <div><dt>Op de kaart</dt><dd>${e.length} categorieën · ${t} gerechten</dd></div>
           <div><dt>Prijzen</dt><dd>€ ${r} – € ${i}</dd></div>
-          <div><dt>Bestellen</dt><dd>Take-away · Eten bij ons · <a href="${g}" target="_blank" rel="noreferrer">Uber Eats ↗</a></dd></div>
+          <div><dt>Bestellen</dt><dd>Take-away · Eten bij ons · <a href="${g}" target="_blank" rel="noopener noreferrer">Uber Eats ↗</a></dd></div>
         </dl>
       </div>
       <figure class="page-hero-photo">${b({name:`plate-nasi-campur`,alt:`Nasi campur met rendang, saté lilit, sambal en huisgemaakte sides op een houten tafel`,sizes:`(max-width: 900px) 100vw, 55vw`,priority:!0})}</figure>
@@ -354,10 +354,10 @@
         <h1>Kom <em>langs.</em></h1>
         <p>Geen reservering nodig. Kies je gerechten aan de toonbank, neem ze mee of eet bij ons.</p>
         <dl class="contact-list">
-          <div><dt>Adres</dt><dd><a href="${p}" target="_blank" rel="noreferrer">Cornelis Krusemanstraat 3<br>1075 NB Amsterdam</a></dd></div>
+          <div><dt>Adres</dt><dd><a href="${p}" target="_blank" rel="noopener noreferrer">Cornelis Krusemanstraat 3<br>1075 NB Amsterdam</a></dd></div>
           <div><dt>Open</dt><dd>Woensdag t/m maandag, 12:00–20:00<br>Dinsdag gesloten</dd></div>
           <div><dt>Contact</dt><dd><a href="${m}">020 370 42 31</a><br><a href="mailto:${h}">${h}</a></dd></div>
-          <div><dt>Volg ons</dt><dd><a href="https://www.instagram.com/madeswarungamsterdam/" target="_blank" rel="noreferrer">@madeswarungamsterdam</a></dd></div>
+          <div><dt>Volg ons</dt><dd><a href="https://www.instagram.com/madeswarungamsterdam/" target="_blank" rel="noopener noreferrer">@madeswarungamsterdam</a></dd></div>
         </dl>
       </div>
       <figure class="${x(`team-facade`)}">${b({name:`team-facade`,alt:`Het team van Made's Warung voor de gevel, met het logo-uithangbord op de ramen`,sizes:`(max-width: 900px) 100vw, 45vw`,priority:!0})}</figure>
