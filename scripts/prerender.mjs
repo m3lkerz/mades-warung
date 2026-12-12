@@ -21,7 +21,7 @@ const neutralizeOpenStatus = page =>
     document.querySelectorAll('.open-status').forEach(el => {
       el.classList.remove('is-open', 'is-closed')
       const span = el.querySelector('[data-open-text]')
-      if (span) span.textContent = 'Wo t/m ma · 12:00–20:00'
+      if (span) span.textContent = document.documentElement.lang === 'en' ? 'Wed–Mon · 12:00–20:00' : 'Wo t/m ma · 12:00–20:00'
     })
   })
 

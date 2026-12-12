@@ -165,7 +165,7 @@ export function homePage(lang: Lang = 'nl') {
         </div>
         <dl class="hero-facts">
           <div><dt>Open</dt>${t(`<dd>12:00–20:00<br>Dinsdag gesloten</dd>`, `<dd>12:00–20:00<br>Closed on Tuesday</dd>`)}</div>
-          <div><dt>${t('Adres', 'Address')}</dt><dd>Cornelis<br>Krusemanstraat 3</dd></div>
+          <div><dt>${t('Adres', 'Address')}</dt><dd><a href="${MAPS}" target="_blank" rel="noopener noreferrer">Cornelis<br>Krusemanstraat 3</a></dd></div>
           <div><dt>${t('Bestellen', 'Order')}</dt><dd><a href="${TEL}">020 370 42 31</a></dd></div>
         </dl>
       </div>
@@ -187,11 +187,11 @@ export function homePage(lang: Lang = 'nl') {
         <p class="eyebrow reveal">${t(`Begin met de klassiekers`, `Start with the classics`)}</p>
         <h2 class="reveal">${t(`Wat je <em>moet</em> proeven.`, `What you <em>must</em> taste.`)}</h2>
         <ul>
-          <li class="reveal"><div><h3>Ayam Betutu</h3><p>${t(`Balinese kip met 27 verschillende specerijen.`, `Balinese chicken with 27 different spices.`)}</p></div><strong>€ 3,75 <small>/100 g</small></strong></li>
-          <li class="reveal"><div><h3>Nasi Campur Speciaal</h3><p>${t(`Twee soorten vlees, twee groenten en sambal goreng telor.`, `Two meats, two vegetables and sambal goreng telor.`)}</p></div><strong>€ 19,50</strong></li>
-          <li class="reveal"><div><h3>Saté Lilit</h3><p>${t(`Balinese kipsaté met citroengras, kokos en limoen.`, `Balinese chicken satay with lemongrass, coconut and lime.`)}</p></div><strong>€ 2,50 <small>/stuk</small></strong></li>
-          <li class="reveal"><div><h3>Gado Gado</h3><p>${t(`Vegetarische groenteschotel met huisgemaakte pindasaus.`, `Vegetarian vegetable platter with homemade peanut sauce.`)}</p></div><strong>€ 10,50</strong></li>
-          <li class="reveal"><div><h3>Soto Ayam</h3><p>${t(`Kippensoep met mihoen, taugé en ei.`, `Chicken soup with rice noodles, beansprouts and egg.`)}</p></div><strong>€ 9,50</strong></li>
+          <li class="reveal"><div><h3>Ayam Betutu</h3><p>${t(`Balinese kip met 27 verschillende specerijen.`, `Balinese chicken with 27 different spices.`)}</p></div><strong>${px('€ 3,75')} <small>/100 g</small></strong></li>
+          <li class="reveal"><div><h3>${t('Nasi Campur Speciaal', 'Nasi Campur Special')}</h3><p>${t(`Twee soorten vlees, twee groenten en sambal goreng telor.`, `Two meats, two vegetables and sambal goreng telor.`)}</p></div><strong>${px('€ 19,50')}</strong></li>
+          <li class="reveal"><div><h3>Saté Lilit</h3><p>${t(`Balinese kipsaté met citroengras, kokos en limoen.`, `Balinese chicken satay with lemongrass, coconut and lime.`)}</p></div><strong>${px('€ 2,50')} <small>${t('/stuk', '/stick')}</small></strong></li>
+          <li class="reveal"><div><h3>Gado Gado</h3><p>${t(`Vegetarische groenteschotel met huisgemaakte pindasaus.`, `Vegetarian vegetable platter with homemade peanut sauce.`)}</p></div><strong>${px('€ 10,50')}</strong></li>
+          <li class="reveal"><div><h3>Soto Ayam</h3><p>${t(`Kippensoep met mihoen, taugé en ei.`, `Chicken soup with rice noodles, beansprouts and egg.`)}</p></div><strong>${px('€ 9,50')}</strong></li>
         </ul>
         <a class="link-arrow reveal" href="${L('/menu')}">${t(`Volledig menu`, `Full menu`)} <span aria-hidden="true">→</span></a>
       </div>
@@ -206,7 +206,7 @@ export function homePage(lang: Lang = 'nl') {
       <div class="gallery-grid">
         <figure class="g1 reveal">${img({ name: 'window-seats', alt: t("Zitje aan het raam met planten en Balinese kunst", "Window seat with plants and Balinese art"), sizes: '(max-width: 760px) 50vw, 30vw' })}</figure>
         <figure class="g2 reveal">${img({ name: 'juice-bottles', alt: t("Flesjes jamu en een glas sap aan het raam", "Bottles of jamu and a glass of juice by the window"), sizes: '(max-width: 760px) 50vw, 22vw' })}</figure>
-        <figure class="g3 reveal">${img({ name: 'interior-view', alt: t("${t(`Binnen bij Made's`, `Inside Made's`)} Warung met uitzicht op het terras", "Inside Made's Warung with a view of the terrace"), sizes: '(max-width: 760px) 100vw, 45vw' })}</figure>
+        <figure class="g3 reveal">${img({ name: 'interior-view', alt: t("Binnen bij Made's Warung met uitzicht op het terras", "Inside Made's Warung with a view of the terrace"), sizes: '(max-width: 760px) 100vw, 45vw' })}</figure>
         <figure class="g4 reveal">${img({ name: 'es2', alt: t("Koud dessert in een glas, naast een vaasje gipskruid", "Cold dessert in a glass next to a small vase of baby's breath"), sizes: '(max-width: 760px) 50vw, 22vw' })}</figure>
         <figure class="g5 reveal">${img({ name: 'dining-room', alt: t("De lichte eetzaal met rotan stoelen en Balinese schilderijen", "The light dining room with rattan chairs and Balinese paintings"), sizes: '(max-width: 760px) 50vw, 22vw' })}</figure>
       </div>
@@ -395,7 +395,7 @@ export function contactPage(lang: Lang = 'nl') {
   return shell(lang, '/contact', `
     <section class="page-hero">
       <div class="page-hero-copy">
-        <p class="eyebrow">Amsterdam-Zuid</p>
+        <p class="eyebrow">${t('Amsterdam-Zuid', 'Amsterdam South')}</p>
         <h1>${t(`Kom <em>langs.</em>`, `Come <em>by.</em>`)}</h1>
         <p>${t(`Geen reservering nodig. Kies je gerechten aan de toonbank, neem ze mee of eet bij ons.`, `No reservation needed. Choose your dishes at the counter, take them away or eat in.`)}</p>
         <dl class="contact-list">
@@ -419,7 +419,7 @@ export function jobsPage(lang: Lang = 'nl') {
   return shell(lang, '/jobs', `
     <section class="page-hero">
       <div class="page-hero-copy">
-        <p class="eyebrow">Join our team</p>
+        <p class="eyebrow">${t('Werken bij ons', 'Join our team')}</p>
         <h1>${t(`Werk mee in <em>onze</em> warung.`, `Work in <em>our</em> warung.`)}</h1>
         <p>${t(`Wij zijn op zoek naar part- en fulltimers voor in de bediening. Ben jij gepassioneerd, leergierig en op zoek naar een leuke en leerzame (bij)baan? Dan zoeken wij jou!`, `We are looking for part-time and full-time staff for front of house. Are you passionate, eager to learn and looking for a fun and educational job? Then we are looking for you!`)}</p>
         <p>${t(`We zijn een klein familiebedrijf en zoeken mensen die hun input willen delen nu ons restaurant steeds drukker wordt. Enige affiniteit met de Indonesische keuken is een pré.`, `We are a small family business and are looking for people who want to share their input as our restaurant gets busier. Some affinity with Indonesian cuisine is a plus.`)}</p>

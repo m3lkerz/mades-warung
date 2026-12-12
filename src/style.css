@@ -157,7 +157,7 @@ main:focus { outline: none; }
 .desktop-nav { display: flex; gap: 30px; margin-right: auto; }
 .desktop-nav a { font-size: 15px; font-weight: 600; text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; }
 .desktop-nav a:hover, .desktop-nav a[aria-current='page'] { border-bottom-color: var(--terracotta); }
-.lang-switch { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; }
+.lang-switch { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-decoration: none; padding: 7px 14px; min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--line-strong); border-radius: 999px; }
 .lang-switch:hover { border-color: var(--terracotta); }
 .open-status { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-soft); }
@@ -563,7 +563,7 @@ main:focus { outline: none; }
   background: var(--paper);
   color: var(--ink);
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
 }
 .calc-fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
 .calc-radios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -744,3 +744,8 @@ dd, .contact-list a, .footer-grid a { overflow-wrap: anywhere; }
   .mi-dots { min-width: 16px; }
   .menu-cat h2 { font-size: 34px; }
 }
+
+/* Tikdoelen en leesbaarheid op telefoon */
+.hero-facts a, .contact-list a, .footer-grid a { text-decoration: underline; text-underline-offset: 3px; }
+.footer-grid a, .contact-list a { display: inline-block; padding: 6px 0; }
+.menu-jump a { min-height: 44px; }

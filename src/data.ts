@@ -29,7 +29,7 @@ export const menuSections: MenuSection[] = [
     items: [
       { name: 'Soto Ayam', price: '€ 9,50', description: 'Indonesische kippensoep gevuld met mihoen, taugé, kip en een ei.' },
       { name: 'Bakso — tot 16:00', price: '€ 11,50', description: 'Soep met runderballetjes, tahu en mihoen.' },
-      { name: 'Vegan soup — tot 16:00', price: '€ 9,50', description: 'Dikke kokosbouillon gevuld met taugé, tahu, aardappel en tomaat.' },
+      { name: 'Vegan soep — tot 16:00', price: '€ 9,50', description: 'Dikke kokosbouillon gevuld met taugé, tahu, aardappel en tomaat.' },
     ],
   },
   {
@@ -176,7 +176,7 @@ export const menuSectionsEn: MenuSectionEn[] = [
     title: 'Vegetables',
     note: 'Vegetables — €2.75 per 100 grams.',
     items: [
-      { description: 'Green beans in spicy sambal.' },
+      { name: 'Sambal goreng green beans', description: 'Green beans in spicy sambal.' },
       { name: 'Taugé tahu', description: 'Stewed beansprouts with tofu.' },
       { description: 'Stir-fried broccoli with Balinese spices.' },
       { description: 'Fried aubergine in spiced sauce.' },

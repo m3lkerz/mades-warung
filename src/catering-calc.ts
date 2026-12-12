@@ -110,7 +110,7 @@ export function cateringCalculatorMarkup(lang: Lang = 'nl'): string {
             </label>
             <label class="calc-check">
               <input type="checkbox" name="tableware" />
-              <span>${t(`Borden &amp; bestek erbij (+${tableware.price} p.p., de volgende dag weer opgehaald in kratten)`, `Plates &amp; cutlery included (+${tableware.price} per person, collected in crates the next day)`)}</span>
+              <span>${t(`Borden &amp; bestek erbij (+${tableware.price} p.p., de volgende dag weer opgehaald in kratten)`, `Add plates &amp; cutlery (+${tableware.price} per person, collected in crates the next day)`)}</span>
             </label>
           </div>
 
@@ -184,7 +184,7 @@ export function initCateringCalculator(): void {
   const clamp = (val: number, min: number, max: number) => Math.max(min, Math.min(max, Math.round(val || 0)))
 
   const update = (source?: 'range' | 'num') => {
-    const rawGuests = source === 'num' ? Number(numEl.value) : Number(rangeEl.value)
+    const rawGuests = source === 'range' ? Number(rangeEl.value) : Number(numEl.value)
     const guests = clamp(rawGuests, 10, 250)
     if (source !== 'range') rangeEl.value = String(Math.min(150, guests))
     if (source !== 'num') numEl.value = String(guests)
@@ -231,7 +231,7 @@ export function initCateringCalculator(): void {
       t('Graag ontvangen wij een voorstel voor de volgende aanvraag:', 'We would like to receive a proposal for the following request:'),
       `${t('- Aantal personen', '- Number of guests')}: ${guests} (${regular > 0 ? `${regular}× ${chosen.title}` : ''}${regular > 0 && vega > 0 ? ', ' : ''}${vega > 0 ? `${vega}× ${vegaMenu.title}` : ''})`,
       `${t('- Toetjes', '- Desserts')}: ${withDessert ? t(`ja (${guests}× Spekkoek / Dadar Gulung)`, `yes (${guests}× Spekkoek / Dadar Gulung)`) : t('nee', 'no')}`,
-      `${t('- Borden & bestek', '- Plates & cutlery')}: ${withTableware ? t(`ja, graag via jullie (${guests}× ${cateringTableware.price})`, `yes, please via you (${guests}× ${formatPrice(cateringTableware.price, 'en')})`) : t('niet nodig', 'not needed')}`,
+      `${t('- Borden & bestek', '- Plates & cutlery')}: ${withTableware ? t(`ja, graag via jullie (${guests}× ${cateringTableware.price})`, `yes, please provide them (${guests}× ${formatPrice(cateringTableware.price, 'en')})`) : t('niet nodig', 'not needed')}`,
       `${t('- Gewenste datum', '- Preferred date')}: ${dateLabel}${isTuesday(dateEl.value) ? t(' (let op: dinsdag)', ' (note: Tuesday)') : ''}`,
       `${t('- Locatie', '- Location')}: ${loc}`,
       `${t('- Dieetwensen / allergieën', '- Dietary requirements / allergies')}: ${diet}`,
