@@ -122,18 +122,31 @@ function updateMeta(route: string, lang: Lang) {
   }
 }
 
+let escapeBound = false
+function setMobileMenu(open: boolean) {
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle')
+  const nav = document.querySelector<HTMLElement>('#mobile-nav')
+  if (!toggle || !nav) return
+  toggle.setAttribute('aria-expanded', String(open))
+  toggle.textContent = open ? (document.documentElement.lang === 'en' ? 'Close' : 'Sluiten') : 'Menu'
+  syncHeaderHeight()
+  nav.hidden = !open
+  document.body.classList.toggle('menu-open', open)
+}
+
 function initMobileMenu() {
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle')
   const nav = document.querySelector<HTMLElement>('#mobile-nav')
   if (!toggle || !nav) return
 
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true'
-    toggle.setAttribute('aria-expanded', String(!open))
-    toggle.textContent = open ? 'Menu' : document.documentElement.lang === 'en' ? 'Close' : 'Sluiten'
-    syncHeaderHeight()
-    nav.hidden = open
-    document.body.classList.toggle('menu-open', !open)
+  toggle.addEventListener('click', () => setMobileMenu(toggle.getAttribute('aria-expanded') !== 'true'))
+  if (escapeBound) return
+  escapeBound = true
+  document.addEventListener('keydown', event => {
+    const button = document.querySelector<HTMLButtonElement>('.menu-toggle')
+    if (event.key !== 'Escape' || button?.getAttribute('aria-expanded') !== 'true') return
+    setMobileMenu(false)
+    button.focus()
   })
 }
 

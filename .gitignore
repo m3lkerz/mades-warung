@@ -26,3 +26,4 @@ artifacts
 .omc/
 .agy-result.json
 *.claude-result.json
+.gstack/

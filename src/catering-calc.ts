@@ -68,7 +68,7 @@ export function cateringCalculatorMarkup(lang: Lang = 'nl'): string {
               <input id="calc-guests" name="guests" type="range" min="10" max="150" step="1" value="30" />
               <input id="calc-guests-num" aria-label="${t(`Aantal personen (getal)`, `Number of guests (number)`)}" type="number" min="10" max="250" value="30" />
             </div>
-            <p class="calc-hint" data-calc-small-warn hidden>
+            <p class="calc-hint" data-calc-small-warn role="status" hidden>
               ${t(`Warme catering in rechauds verzorgen we vanaf <strong>20 personen</strong>. Voor 10–19 personen maken we graag individuele warme maaltijden of een afhaalbestelling op maat — stuur ons gerust je wensen.`, `We provide hot catering in chafing dishes from <strong>20 people</strong>. For 10–19 people we are happy to prepare individual hot meals or a takeaway order — just send us your wishes.`)}
             </p>
           </div>
@@ -99,7 +99,7 @@ export function cateringCalculatorMarkup(lang: Lang = 'nl'): string {
               <input id="calc-date" name="date" type="date" />
             </div>
           </div>
-          <p class="calc-hint calc-hint--warn" data-calc-tue-warn hidden>
+          <p class="calc-hint calc-hint--warn" data-calc-tue-warn role="status" hidden>
             ${t(`Op <strong>dinsdag</strong> is de winkel standaard gesloten. Vermeld je datum gerust — voor grotere groepen kijken we of een uitzondering mogelijk is.`, `We are normally closed on <strong>Tuesdays</strong>. Feel free to give your date anyway — for larger groups we will see whether an exception is possible.`)}
           </p>
 
@@ -126,9 +126,9 @@ export function cateringCalculatorMarkup(lang: Lang = 'nl'): string {
           </div>
         </form>
 
-        <aside class="cater-calc-summary" aria-live="polite">
+        <aside class="cater-calc-summary">
           <p class="calc-sum-eyebrow">${t(`Prijsindicatie`, `Price estimate`)}</p>
-          <p class="calc-sum-total" data-calc-total>€ 0,00</p>
+          <p class="calc-sum-total" data-calc-total role="status">€ 0,00</p>
           <p class="calc-sum-sub" data-calc-sub>${t(`incl. 9% btw · excl. btw € 0,00`, `incl. 9% VAT · excl. VAT €0.00`)}</p>
           <dl class="calc-breakdown" data-calc-breakdown></dl>
           <p class="calc-sum-note">${t(`Inclusief warm bezorgen en opbouw in rechauds in Amsterdam (vanaf 20 pers.). Betaling vooraf op factuur.`, `Includes hot delivery and set-up in chafing dishes in Amsterdam (from 20 people). Payment in advance by invoice.`)}</p>

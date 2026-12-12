@@ -34,6 +34,7 @@
   --terracotta-deep: #6e2a14;
   --sun: #e5a72b;
   --line: rgb(43 26 18 / 0.16);
+  --line-strong: rgb(43 26 18 / 0.55);
   --display: 'Fraunces', Georgia, serif;
   --body: 'Figtree', system-ui, sans-serif;
   --wrap: min(100% - 48px, 1320px);
@@ -101,6 +102,9 @@ p { text-wrap: pretty; }
 .skip-link { position: absolute; left: 16px; top: -60px; z-index: 200; background: var(--ink); color: var(--paper); padding: 10px 16px; }
 .skip-link:focus { top: 12px; }
 :focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+.story-band :focus-visible, .cater-notes :focus-visible, .cater-calc-summary :focus-visible { outline-color: var(--sun); }
+.site-footer :focus-visible, .marquee :focus-visible { outline-color: var(--paper); }
+main:focus { outline: none; }
 
 /* Buttons */
 .btn {
@@ -554,7 +558,7 @@ p { text-wrap: pretty; }
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--paper);
   color: var(--ink);
@@ -569,7 +573,7 @@ p { text-wrap: pretty; }
   gap: 2px;
   padding: 12px 14px;
   border-radius: var(--radius);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   background: var(--paper);
   cursor: pointer;
   transition: border-color 0.18s var(--ease), background 0.18s var(--ease);

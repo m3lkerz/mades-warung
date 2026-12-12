@@ -46,7 +46,7 @@ type Img = { name: string; alt: string; sizes?: string; priority?: boolean; eage
 
 const PORTRAIT = { w: 1600, h: 2413 }
 const LANDSCAPE = { w: 1600, h: 1061 }
-const landscapes = new Set(['bainmarie-color', 'vitrine-color', 'team-counter', 'interior-view', 'terrace-sign', 'counter', 'team-facade', 'staff-smile', 'family-close'])
+const landscapes = new Set(['bainmarie-color', 'vitrine-color', 'team-counter', 'interior-view', 'terrace-sign', 'team-facade', 'staff-smile', 'family-close'])
 
 function img({ name, alt, sizes = '(max-width: 760px) 100vw, 50vw', priority = false, eager = false, cls = '' }: Img) {
   const d = landscapes.has(name) ? LANDSCAPE : PORTRAIT
@@ -86,7 +86,7 @@ export function header(activePath: string, lang: Lang = 'nl') {
     <a class="skip-link" href="#main">${t('Naar de inhoud', 'Skip to content')}</a>
     <header class="site-header" data-header>
       <a class="brand" href="${L('/')}" aria-label="Made's Warung Amsterdam, home">
-        <img src="${B}/assets/mades-logo.png" width="108" height="74" alt="Made's Warung Amsterdam" />
+        <img src="${B}/assets/mades-logo.png" width="108" height="74" alt="" />
       </a>
       <nav class="desktop-nav" aria-label="${t('Hoofdnavigatie', 'Main navigation')}">${navLinks(activePath, lang)}</nav>
       ${langSwitch(activePath, lang)}
@@ -139,7 +139,7 @@ export function footer(lang: Lang = 'nl') {
 }
 
 function shell(lang: Lang, path: string, content: string, pageClass = '') {
-  return `${header(path, lang)}<main id="main" class="${pageClass}">${content}</main>${footer(lang)}`
+  return `${header(path, lang)}<main id="main" tabindex="-1" class="${pageClass}">${content}</main>${footer(lang)}`
 }
 
 const dishes = ['Ayam Betutu', 'Daging Rendang', 'Saté Lilit', 'Gado Gado', 'Nasi Kuning', 'Sambal goreng telor', 'Soto Ayam', 'Pisang Goreng', 'Spekkoek', 'Tempé']
@@ -182,7 +182,7 @@ export function homePage(lang: Lang = 'nl') {
     </section>
 
     <section class="signatures section">
-      <figure class="sig-photo reveal">${img({ name: 'plate-hand', alt: t("Nasi campur met saté, rendang en sambal op een houten tafel, van boven gezien", "Nasi campur with satay, rendang and sambal on a wooden table, seen from above"), sizes: '(max-width: 900px) 100vw, 45vw' })}</figure>
+      <figure class="sig-photo reveal">${img({ name: 'wok', alt: t("Rendang wordt geroerd in een grote wok", "Rendang being stirred in a large wok"), sizes: '(max-width: 900px) 100vw, 45vw' })}</figure>
       <div class="sig-list">
         <p class="eyebrow reveal">${t(`Begin met de klassiekers`, `Start with the classics`)}</p>
         <h2 class="reveal">${t(`Wat je <em>moet</em> proeven.`, `What you <em>must</em> taste.`)}</h2>
@@ -207,7 +207,7 @@ export function homePage(lang: Lang = 'nl') {
         <figure class="g1 reveal">${img({ name: 'window-seats', alt: t("Zitje aan het raam met planten en Balinese kunst", "Window seat with plants and Balinese art"), sizes: '(max-width: 760px) 50vw, 30vw' })}</figure>
         <figure class="g2 reveal">${img({ name: 'juice-bottles', alt: t("Flesjes jamu en een glas sap aan het raam", "Bottles of jamu and a glass of juice by the window"), sizes: '(max-width: 760px) 50vw, 22vw' })}</figure>
         <figure class="g3 reveal">${img({ name: 'interior-view', alt: t("${t(`Binnen bij Made's`, `Inside Made's`)} Warung met uitzicht op het terras", "Inside Made's Warung with a view of the terrace"), sizes: '(max-width: 760px) 100vw, 45vw' })}</figure>
-        <figure class="g4 reveal">${img({ name: 'wok', alt: t("Rendang wordt geroerd in een grote wok", "Rendang being stirred in a large wok"), sizes: '(max-width: 760px) 50vw, 22vw' })}</figure>
+        <figure class="g4 reveal">${img({ name: 'es2', alt: t("Koud dessert in een glas, naast een vaasje gipskruid", "Cold dessert in a glass next to a small vase of baby's breath"), sizes: '(max-width: 760px) 50vw, 22vw' })}</figure>
         <figure class="g5 reveal">${img({ name: 'dining-room', alt: t("De lichte eetzaal met rotan stoelen en Balinese schilderijen", "The light dining room with rattan chairs and Balinese paintings"), sizes: '(max-width: 760px) 50vw, 22vw' })}</figure>
       </div>
     </section>
@@ -247,7 +247,7 @@ export function homePage(lang: Lang = 'nl') {
     </section>
 
     <section class="visit section">
-      <figure class="visit-photo reveal">${img({ name: 'counter', alt: t("De toonbank en vitrine van Made's Warung met krijtborden", "The counter and display of Made's Warung with chalkboards"), sizes: '(max-width: 900px) 100vw, 55vw' })}</figure>
+      <figure class="visit-photo reveal">${img({ name: 'team-facade', alt: t("Het team van Made's Warung voor de gevel, met het logo-uithangbord op de ramen", "The Made's Warung team in front of the façade, with the logo sign on the windows"), sizes: '(max-width: 900px) 100vw, 55vw' })}</figure>
       <div class="visit-copy reveal">
         <p class="eyebrow">${t(`Kom langs</p>`, `Come by</p>`)}
         <h2>${t(`Loop binnen, kies aan de <em>toonbank.</em>`, `Walk in and choose at the <em>counter.</em>`)}</h2>
