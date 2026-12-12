@@ -25,6 +25,8 @@ try {
     const target = route === '/' ? join('dist', 'index.html') : join('dist', route.slice(1), 'index.html')
     await mkdir(join(target, '..'), { recursive: true })
     await writeFile(target, html, 'utf8')
+    // Naast /menu/index.html ook /menu.html: GitHub Pages serveert dan /menu zonder doorverwijzing naar /menu/
+    if (route !== '/') await writeFile(join('dist', `${route.slice(1)}.html`), html, 'utf8')
     await page.close()
     console.log(`Prerendered ${route} -> ${target}`)
   }
