@@ -128,3 +128,117 @@ export const storyParagraphs = [
   "We bieden authentiek Balinees eten dat minder zoet is dan bij de traditionele Indonesische toko's. Onze bumbu's zijn huisgemaakt en bereid uit verse ingrediënten volgens traditioneel Balinees recept. In onze keuken wordt geen gebruik gemaakt van chemische smaakversterkers.",
   'We hopen dat het je smaakt en wensen je smakelijk eten — oftewel selamat makan.',
 ]
+
+// Engelse teksten naast de Nederlandse data. Prijzen blijven alleen in de Nederlandse data staan (één bron).
+export type MenuSectionEn = { title: string; note?: string; items: { name?: string; description?: string }[] }
+
+export const menuSectionsEn: MenuSectionEn[] = [
+  {
+    title: 'Nasi Campur',
+    note: 'With every Nasi Campur you choose white rice, yellow rice, fried rice or fried noodles.',
+    items: [
+      { name: 'Nasi Campur Small', description: '1 meat, 2 vegetables and 1 sambal goreng telor (egg in sambal).' },
+      { name: 'Nasi Campur Special', description: '2 meats, 2 vegetables and 1 sambal goreng telor.' },
+      { name: 'Gado Gado', description: 'Vegetarian vegetable platter with peanut sauce.' },
+      { name: 'Nasi Campur Veg', description: '3 vegetables, tempeh or tofu and 1 sambal goreng telor.' },
+      { name: 'Nasi Campur for 2', description: 'Two meats, three vegetables, two chicken satay with peanut sauce and two sambal goreng telor.' },
+    ],
+  },
+  {
+    title: 'Soup',
+    note: 'Served with white rice.',
+    items: [
+      { description: 'Indonesian chicken soup with rice noodles, beansprouts, chicken and an egg.' },
+      { name: 'Bakso — until 4 pm', description: 'Soup with beef meatballs, tofu and rice noodles.' },
+      { name: 'Vegan soup — until 4 pm', description: 'Thick coconut broth with beansprouts, tofu, potato and tomato.' },
+    ],
+  },
+  {
+    title: 'Satay',
+    items: [
+      { description: 'Four chicken satay sticks with peanut sauce.' },
+      { description: 'Balinese satay of minced chicken with lemongrass, coconut and lime (per stick).' },
+    ],
+  },
+  {
+    title: 'Snacks',
+    items: [
+      { name: 'Lumpia chicken', description: 'Spring roll with chicken.' },
+      { name: 'Lumpia veg', description: 'Spring roll with vegetables.' },
+      { description: 'Savoury filled pastry.' },
+      { description: 'Filled roll with béchamel.' },
+      { description: 'Filled fried pancake.' },
+      { name: 'Berkedel jagung', description: 'Corn fritter.' },
+      { description: 'Sticky rice with chicken in banana leaf.' },
+    ],
+  },
+  {
+    title: 'Vegetables',
+    note: 'Vegetables — €2.75 per 100 grams.',
+    items: [
+      { description: 'Green beans in spicy sambal.' },
+      { name: 'Taugé tahu', description: 'Stewed beansprouts with tofu.' },
+      { description: 'Stir-fried broccoli with Balinese spices.' },
+      { description: 'Fried aubergine in spiced sauce.' },
+      { description: 'Steamed vegetables with spiced grated coconut.' },
+      { name: 'Vegetable of the day', description: 'Changing seasonal vegetables.' },
+      { description: 'Tofu in mild curry sauce.' },
+      { name: 'Sambal goreng tempé or tempé manis', description: 'Tempeh in spicy or sweet sambal.' },
+    ],
+  },
+  {
+    title: 'Chicken · Ayam',
+    note: 'Chicken — €3.75 per 100 grams.',
+    items: [
+      { description: 'Sweet chicken in soy sauce.' },
+      { description: 'Spicy pulled chicken with coconut and lemongrass.' },
+      { description: 'Mildly spicy chicken in coconut curry.' },
+      { description: 'Balinese chicken with 27 different spices.' },
+    ],
+  },
+  {
+    title: 'Beef · Daging',
+    note: 'Beef — €4.75 per 100 grams.',
+    items: [
+      { description: 'Sweet stewed beef.' },
+      { description: 'Mildly spicy beef slow-cooked in coconut.' },
+      { description: 'Spicy beef in Balinese spice mix.' },
+    ],
+  },
+  {
+    title: 'Streetfood',
+    note: 'Until 4 pm.',
+    items: [
+      { description: 'Fish cake.' },
+      { description: 'Steamed dumplings.' },
+      { description: 'Fried chicken.' },
+      { description: 'Fried fish.' },
+      { description: 'Fish in banana leaf.' },
+    ],
+  },
+  {
+    title: 'Desserts',
+    items: [
+      { description: 'Layered spice cake.' },
+      { description: 'Fried banana.' },
+      { description: 'Coconut pancake roll.' },
+    ],
+  },
+]
+
+export const cateringMenusEn = [
+  { title: 'Menu A', text: '2 types of rice, 2 meats, 2 vegetables and sambal telor (egg).', extras: 'Kroepoek (prawn crackers), serundeng (spiced coconut) and sambal.' },
+  { title: 'Menu B', text: '2 types of rice, 2 meats, 3 vegetables, 2 chicken satay with peanut sauce and sambal telor (egg).', extras: 'Kroepoek, serundeng and sambal.' },
+  { title: 'Menu C', text: '2 types of rice, 3 meats, 2 vegetables, tempeh or tofu, 2 chicken satay with peanut sauce and sambal telor (egg).', extras: 'Kroepoek, serundeng, atjar (pickled vegetables) and sambal.' },
+  { title: 'Menu D — Veg', text: '2 types of rice, 3 vegetables, tempeh or tofu and sambal telor (egg).', extras: 'Kroepoek, serundeng and sambal.' },
+]
+
+export const storyParagraphsEn = [
+  "A warung is a small roadside stall in Indonesia where locals drink coffee and eat a snack while talking about everyday life. Made's Warung was just such a stall, long before there was tourism in Bali.",
+  'Made Masih, the eldest daughter of the family, helped her grandmother and mother after school and slowly turned the Balinese warung into a meeting place for tourists and locals.',
+  'Peter Steenbergen from Amsterdam set off by car for Indonesia in 1973. After a wonderful four-month journey he arrived in Bali. In Kuta, Peter and Made met in the little warung. They fell in love and, after a year of dating in secret, decided to marry. When a couple in love in Bali want to marry and it is not certain the parents will agree, they can elope: with the woman’s consent, the man “kidnaps” her. Fortunately Made’s family gave their blessing afterwards and an official wedding was held.',
+  'Made’s warung grew and over the years became one of the most successful restaurants in Bali, without losing the warung philosophy. A table for one or two does not exist there: strangers sit together at the same table and it is easy to strike up a conversation.',
+  'With five locations in Bali by now, it was decided to open a small warung in Amsterdam together with Kuswati and Bagus Sanou. Kuswati came to Bali to learn the recipes and cooking techniques, while her husband Bagus turned the shop into a warung.',
+  'We serve authentic Balinese food that is less sweet than at traditional Indonesian toko’s. Our bumbu (spice pastes) are homemade and prepared from fresh ingredients following traditional Balinese recipes. No chemical flavour enhancers are used in our kitchen.',
+  'We hope you enjoy it and wish you a good meal — or as we say, selamat makan.',
+]

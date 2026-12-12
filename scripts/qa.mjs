@@ -4,7 +4,8 @@ import { mkdir } from 'node:fs/promises'
 
 const baseURL = 'http://127.0.0.1:4173'
 const executablePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-const routes = ['/', '/menu', '/our-story', '/contact', '/catering', '/jobs']
+const nlRoutes = ['/', '/menu', '/our-story', '/contact', '/catering', '/jobs']
+const routes = [...nlRoutes, ...nlRoutes.map(route => (route === '/' ? '/en' : `/en${route}`))]
 const report = { routes: {}, accessibility: {}, interactions: {} }
 let failed = false
 

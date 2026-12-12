@@ -3,7 +3,11 @@ import { preview } from 'vite'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-const routes = ['/', '/menu', '/our-story', '/contact', '/catering', '/jobs']
+const nlRoutes = ['/', '/menu', '/our-story', '/contact', '/catering', '/jobs']
+const enRoutes = nlRoutes.map(route => (route === '/' ? '/en' : `/en${route}`))
+const routes = [...nlRoutes, ...enRoutes]
+const SITE = 'https://madeswarungamsterdam.nl'
+const PRIORITY = { '/': '1.0', '/menu': '0.9', '/catering': '0.9', '/contact': '0.8', '/our-story': '0.7', '/jobs': '0.5' }
 const port = 4190
 const BASE = (process.env.BASE_PATH || '/').replace(/\/$/, '')
 const baseURL = `http://127.0.0.1:${port}${BASE}`
@@ -43,6 +47,22 @@ try {
     await page.close()
     console.log(`Prerendered ${route} -> ${target}`)
   }
+
+  const urlOf = route => `${SITE}${route === '/' ? '/' : route}`
+  const sitemap = nlRoutes
+    .map((route, i) => {
+      const nl = urlOf(route)
+      const en = urlOf(enRoutes[i])
+      const alternates = `<xhtml:link rel="alternate" hreflang="nl" href="${nl}"/><xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${nl}"/>`
+      return [nl, en].map(loc => `  <url><loc>${loc}</loc><priority>${PRIORITY[route]}</priority>${alternates}</url>`).join('\n')
+    })
+    .join('\n')
+  await writeFile(
+    join('dist', 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap}\n</urlset>\n`,
+    'utf8',
+  )
+  console.log('Sitemap -> dist/sitemap.xml')
 
   const missing = await context.newPage()
   await missing.goto(`${baseURL}/definitely-missing`, { waitUntil: 'networkidle' })
