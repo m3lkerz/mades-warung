@@ -18,7 +18,7 @@ export const menuSections: MenuSection[] = [
     items: [
       { name: 'Nasi Campur klein', price: '€ 16,50', description: 'Eén soort vlees, twee soorten groenten en 1 sambal goreng telor.' },
       { name: 'Nasi Campur Speciaal', price: '€ 19,50', description: 'Twee soorten vlees, twee soorten groenten en 1 sambal goreng telor.' },
-      { name: 'Gado Gado', price: '€ 10,50', description: 'Vegetarische groenteschotel met pindasaus.' },
+      { name: 'Gado Gado', price: '€ 10,50', description: 'Vegetarische groenteschotel met pindasaus, tahu en een ei.' },
       { name: 'Nasi Campur Vega', price: '€ 16,50', description: 'Drie soorten groenten, tempé of tahu en 1 sambal goreng telor.' },
       { name: 'Nasi Campur 2 pers.', price: '€ 32,50', description: 'Twee soorten vlees, drie soorten groenten, twee saté ayam, satésaus en twee sambal goreng telor.' },
     ],
@@ -139,7 +139,7 @@ export const menuSectionsEn: MenuSectionEn[] = [
     items: [
       { name: 'Nasi Campur Small', description: '1 meat, 2 vegetables and 1 sambal goreng telor (egg in sambal).' },
       { name: 'Nasi Campur Special', description: '2 meats, 2 vegetables and 1 sambal goreng telor.' },
-      { name: 'Gado Gado', description: 'Vegetarian vegetable platter with peanut sauce.' },
+      { name: 'Gado Gado', description: 'Vegetarian vegetable platter with peanut sauce, tofu and an egg.' },
       { name: 'Nasi Campur Veg', description: '3 vegetables, tempeh or tofu and 1 sambal goreng telor.' },
       { name: 'Nasi Campur for 2', description: 'Two meats, three vegetables, two chicken satay with peanut sauce and two sambal goreng telor.' },
     ],
