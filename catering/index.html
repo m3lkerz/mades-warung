@@ -3,6 +3,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <noscript><link rel="stylesheet" href="/assets/noscript.css" /></noscript>
     <meta name="theme-color" content="#f5ede0">
     <meta name="description" content="Balinese en Indonesische catering in Amsterdam vanaf 20 personen. Warm bezorgd en klaargezet in rechauds; de volgende dag halen we de kratten weer op.">
     <meta property="og:type" content="restaurant">
@@ -45,15 +46,15 @@
         "sameAs": ["https://www.instagram.com/madeswarungamsterdam/"]
       }
     </script>
-    <script type="module" crossorigin="" src="/assets/index-CjgRXvz0.js"></script>
-    <link rel="stylesheet" crossorigin="" href="/assets/index-BsSPh1GY.css">
+    <script type="module" crossorigin="" src="/assets/index-mglYRTuk.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/index-BVIkkPuC.css">
   <link rel="alternate" hreflang="nl" href="https://madeswarungamsterdam.nl/catering"><link rel="alternate" hreflang="en" href="https://madeswarungamsterdam.nl/en/catering"><link rel="alternate" hreflang="x-default" href="https://madeswarungamsterdam.nl/catering"></head>
   <body class="route--catering lang-nl">
     <div id="app" class="" data-route="/catering">
     <a class="skip-link" href="#main">Naar de inhoud</a>
     <header class="site-header" data-header="">
       <a class="brand" href="/" aria-label="Made's Warung Amsterdam, home">
-        <img src="/assets/mades-logo.png" width="108" height="74" alt="Made's Warung Amsterdam" class="">
+        <img src="/assets/mades-logo.png" width="108" height="74" alt="" class="">
       </a>
       <nav class="desktop-nav" aria-label="Hoofdnavigatie"><a href="/menu">Menu</a><a href="/our-story">Ons verhaal</a><a href="/catering" aria-current="page">Catering</a><a href="/jobs">Werken bij</a><a href="/contact">Contact</a></nav>
       <a class="lang-switch" href="/en/catering" lang="en" hreflang="en" aria-label="English version">EN</a>
@@ -65,7 +66,7 @@
         <p class="open-status open-status-mobile"><span class="dot" aria-hidden="true"></span><span data-open-text="">Wo t/m ma · 12:00–20:00</span></p>
       </nav>
     </header>
-  <main id="main" class="inner-page">
+  <main id="main" tabindex="-1" class="inner-page">
     <section class="page-hero">
       <div class="page-hero-copy">
         <p class="eyebrow">Vanaf 20 personen</p>
@@ -109,7 +110,7 @@
               <input id="calc-guests" name="guests" type="range" min="10" max="150" step="1" value="30">
               <input id="calc-guests-num" aria-label="Aantal personen (getal)" type="number" min="10" max="250" value="30">
             </div>
-            <p class="calc-hint" data-calc-small-warn="" hidden="">
+            <p class="calc-hint" data-calc-small-warn="" role="status" hidden="">
               Warme catering in rechauds verzorgen we vanaf <strong>20 personen</strong>. Voor 10–19 personen maken we graag individuele warme maaltijden of een afhaalbestelling op maat — stuur ons gerust je wensen.
             </p>
           </div>
@@ -146,7 +147,7 @@
               <input id="calc-date" name="date" type="date">
             </div>
           </div>
-          <p class="calc-hint calc-hint--warn" data-calc-tue-warn="" hidden="">
+          <p class="calc-hint calc-hint--warn" data-calc-tue-warn="" role="status" hidden="">
             Op <strong>dinsdag</strong> is de winkel standaard gesloten. Vermeld je datum gerust — voor grotere groepen kijken we of een uitzondering mogelijk is.
           </p>
 
@@ -173,9 +174,9 @@
           </div>
         </form>
 
-        <aside class="cater-calc-summary" aria-live="polite">
+        <aside class="cater-calc-summary">
           <p class="calc-sum-eyebrow">Prijsindicatie</p>
-          <p class="calc-sum-total" data-calc-total="">€&nbsp;795,00</p>
+          <p class="calc-sum-total" data-calc-total="" role="status">€&nbsp;795,00</p>
           <p class="calc-sum-sub" data-calc-sub="">incl. 9% btw · €&nbsp;729,36 excl. btw · gem. €&nbsp;26,50 p.p.</p>
           <dl class="calc-breakdown" data-calc-breakdown=""><div><dt>30× Menu B</dt><dd>€&nbsp;795,00</dd></div></dl>
           <p class="calc-sum-note">Inclusief warm bezorgen en opbouw in rechauds in Amsterdam (vanaf 20 pers.). Betaling vooraf op factuur.</p>
