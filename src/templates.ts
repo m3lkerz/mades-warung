@@ -407,10 +407,9 @@ export function contactPage(lang: Lang = 'nl') {
       </div>
       <figure class="${heroFigureClass('team-facade')}">${img({ name: 'team-facade', alt: t("Het team van Made's Warung voor de gevel, met het logo-uithangbord op de ramen", "The Made's Warung team in front of the façade, with the logo sign on the windows"), sizes: '(max-width: 900px) 100vw, 45vw', priority: true })}</figure>
     </section>
-    <section class="photo-strip section" aria-label="${t(`Sfeer bij Made's Warung`, `Atmosphere at Made's Warung`)}">
-      <figure class="reveal">${img({ name: 'team-counter', alt: t("Het lachende team achter de toonbank", "The smiling team behind the counter"), sizes: '(max-width: 760px) 100vw, 50vw' })}</figure>
-      <figure class="reveal">${img({ name: 'vitrine-color', alt: t("Vitrine met verse gerechten van dichtbij", "Close-up of the display with fresh dishes"), sizes: '(max-width: 760px) 100vw, 25vw' })}</figure>
-      <figure class="reveal">${img({ name: 'es2', alt: t("Koud dessert in een glas, naast een vaasje gipskruid", "Cold dessert in a glass next to a small vase of baby's breath"), sizes: '(max-width: 760px) 100vw, 25vw' })}</figure>
+    <section class="photo-strip photo-strip--two section" aria-label="${t("Sfeer bij Made's Warung", "Atmosphere at Made's Warung")}">
+      <figure class="reveal">${img({ name: 'terrace-sign', alt: t("Vol terras onder de rode parasols voor het uithangbord van Made's Warung", "Busy terrace under the red parasols in front of the Made's Warung sign"), sizes: '(max-width: 760px) 100vw, 50vw' })}</figure>
+      <figure class="reveal">${img({ name: 'bainmarie-color', alt: t("Vitrine vol kleurrijke Balinese gerechten", "Display counter full of colourful Balinese dishes"), sizes: '(max-width: 760px) 100vw, 50vw' })}</figure>
     </section>
   `, 'inner-page')
 }

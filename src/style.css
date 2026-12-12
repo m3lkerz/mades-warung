@@ -379,6 +379,8 @@ p { text-wrap: pretty; }
 .photo-strip figure { overflow: hidden; border-radius: var(--radius); aspect-ratio: 3 / 4; }
 .photo-strip figure:first-child { aspect-ratio: auto; }
 .photo-strip img { height: 100%; object-fit: cover; }
+.photo-strip--two { grid-template-columns: 1fr 1fr; }
+.photo-strip--two figure, .photo-strip--two figure:first-child { aspect-ratio: 4 / 3; grid-column: auto; }
 .footer-bottom a { color: inherit; }
 .menu-jump a {
   display: flex;
@@ -722,6 +724,8 @@ p { text-wrap: pretty; }
   .terrace-card { position: relative; left: auto; bottom: auto; margin: -64px 20px 0; }
   .photo-strip { grid-template-columns: 1fr 1fr; }
   .photo-strip figure:first-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  .photo-strip--two { grid-template-columns: 1fr; }
+  .photo-strip--two figure, .photo-strip--two figure:first-child { aspect-ratio: 3 / 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {
