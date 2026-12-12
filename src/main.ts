@@ -1,4 +1,5 @@
 import './style.css'
+import { initCateringCalculator } from './catering-calc'
 import {
   cateringPage,
   contactPage,
@@ -38,8 +39,8 @@ const pageMeta: Record<string, { title: string; description: string }> = {
     description: "Je vindt Made's Warung aan de Cornelis Krusemanstraat 3 in Amsterdam. Open van 12:00 tot 20:00, dinsdag gesloten.",
   },
   '/catering': {
-    title: "Balinese catering Amsterdam | Made's Warung",
-    description: 'Warm Balinees buffet voor groepen vanaf 20 personen, inclusief levering en opbouw op locatie in Amsterdam.',
+    title: "Balinese & Indonesische catering Amsterdam | Made's Warung",
+    description: 'Balinese en Indonesische catering in Amsterdam vanaf 20 personen. Warm bezorgd en klaargezet in rechauds; de volgende dag halen we de kratten weer op.',
   },
   '/jobs': {
     title: "Werken bij | Made's Warung Amsterdam",
@@ -139,6 +140,58 @@ function initReveals() {
   targets.forEach(target => revealObserver!.observe(target))
 }
 
+let menuSpyObserver: IntersectionObserver | null = null
+function initMenuScrollspy() {
+  menuSpyObserver?.disconnect()
+  menuSpyObserver = null
+  const nav = document.querySelector<HTMLElement>('.menu-jump')
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.menu-jump a[href^="#"]'))
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('.menu-cat[id]'))
+  if (!nav || !links.length || !sections.length) return
+
+  const linkById = new Map(links.map(a => [a.getAttribute('href')!.slice(1), a]))
+  let currentId = ''
+
+  const setActive = (id: string, syncStrip = true) => {
+    if (!id || id === currentId) return
+    currentId = id
+    links.forEach(a => {
+      const active = a.getAttribute('href') === `#${id}`
+      a.classList.toggle('is-active', active)
+      if (active) a.setAttribute('aria-current', 'true')
+      else a.removeAttribute('aria-current')
+    })
+    if (syncStrip && nav.scrollWidth > nav.clientWidth) {
+      const activeLink = linkById.get(id)
+      if (activeLink) {
+        const targetLeft = activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        nav.scrollTo({ left: Math.max(0, targetLeft), behavior: reduced ? 'auto' : 'smooth' })
+      }
+    }
+  }
+
+  setActive(sections[0].id, false)
+
+  links.forEach(a => {
+    a.addEventListener('click', () => setActive(a.getAttribute('href')!.slice(1), false))
+  })
+
+  const visible = new Set<string>()
+  menuSpyObserver = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) visible.add(entry.target.id)
+        else visible.delete(entry.target.id)
+      })
+      const firstVisible = sections.find(s => visible.has(s.id))
+      if (firstVisible) setActive(firstVisible.id)
+    },
+    { rootMargin: '-18% 0px -65% 0px', threshold: 0 },
+  )
+  sections.forEach(s => menuSpyObserver!.observe(s))
+}
+
 let logoIntroPlayed = false
 function initLogoIntro() {
   if (logoIntroPlayed) return
@@ -161,6 +214,8 @@ function render(options: { scrollToTop?: boolean } = {}) {
   initOpenStatus()
   initHeaderScroll()
   initReveals()
+  initMenuScrollspy()
+  initCateringCalculator()
   if (options.scrollToTop !== false) window.scrollTo({ top: 0, behavior: 'instant' })
   requestAnimationFrame(() => app.classList.remove('is-transitioning'))
 }
@@ -188,6 +243,8 @@ if (app.dataset.route === initialPath) {
   initOpenStatus()
   initHeaderScroll()
   initReveals()
+  initMenuScrollspy()
+  initCateringCalculator()
 } else {
   render({ scrollToTop: false })
 }

@@ -1,10 +1,12 @@
 import { cateringDesserts, cateringMenus, menuSections, storyParagraphs } from './data'
+import { cateringCalculatorMarkup } from './catering-calc'
 
 const B = import.meta.env.BASE_URL.replace(/\/$/, '')
 
 const MAPS = 'https://maps.google.com/?q=Cornelis+Krusemanstraat+3+Amsterdam'
 const TEL = 'tel:+31203704231'
 const MAIL = 'madeswarungamsterdam@gmail.com'
+const UBER = 'https://www.ubereats.com/nl/store/mades-warung-amsterdam-zuid/CmxJIPsET4O4yfTZzgu-jg'
 
 type Img = { name: string; alt: string; sizes?: string; priority?: boolean; eager?: boolean; cls?: string }
 
@@ -106,7 +108,7 @@ export function homePage() {
         <p class="eyebrow">Authentiek Balinees-Indonesisch · Amsterdam-Zuid</p>
         <h1>Bali, <em>opgeschept</em> in Amsterdam.</h1>
         <p class="hero-lead">Huisgemaakte bumbu's, verse ingrediënten en familierecepten uit Kuta. Kies aan de toonbank, eet bij ons of neem mee.</p>
-        <ul class="service-tags" aria-label="Services"><li>Take-away</li><li>Eten bij ons</li><li><a href="https://www.ubereats.com/nl/store/mades-warung-amsterdam-zuid/CmxJIPsET4O4yfTZzgu-jg" target="_blank" rel="noreferrer">Bezorging via Uber Eats</a></li><li>Catering</li></ul>
+        <ul class="service-tags" aria-label="Services"><li>Take-away</li><li>Eten bij ons</li><li><a href="${UBER}" target="_blank" rel="noreferrer">Bezorging via Uber Eats</a></li><li>Catering</li></ul>
         <div class="hero-actions">
           <a class="btn btn-ink" href="${B}/menu">Bekijk het menu</a>
           <a class="btn btn-line" href="${MAPS}" target="_blank" rel="noreferrer">Route</a>
@@ -130,7 +132,7 @@ export function homePage() {
     </section>
 
     <section class="signatures section">
-      <figure class="sig-photo reveal">${img({ name: 'plate-hand', alt: "Een vers opgeschepte nasi campur boven de vitrine", sizes: '(max-width: 900px) 100vw, 45vw' })}</figure>
+      <figure class="sig-photo reveal">${img({ name: 'plate-hand', alt: "Nasi campur met saté, rendang en sambal op een houten tafel, van boven gezien", sizes: '(max-width: 900px) 100vw, 45vw' })}</figure>
       <div class="sig-list">
         <p class="eyebrow reveal">Begin met de klassiekers</p>
         <h2 class="reveal">Wat je <em>moet</em> proeven.</h2>
@@ -153,7 +155,7 @@ export function homePage() {
       </div>
       <div class="gallery-grid">
         <figure class="g1 reveal">${img({ name: 'window-seats', alt: "Zitje aan het raam met planten en Balinese kunst", sizes: '(max-width: 760px) 50vw, 30vw' })}</figure>
-        <figure class="g2 reveal">${img({ name: 'juice-bottles', alt: "Vers sinaasappelsap en flesjes jamu aan het raam", sizes: '(max-width: 760px) 50vw, 22vw' })}</figure>
+        <figure class="g2 reveal">${img({ name: 'juice-bottles', alt: "Flesjes jamu en een glas sap aan het raam", sizes: '(max-width: 760px) 50vw, 22vw' })}</figure>
         <figure class="g3 reveal">${img({ name: 'interior-view', alt: "Binnen bij Made's Warung met uitzicht op het terras", sizes: '(max-width: 760px) 100vw, 45vw' })}</figure>
         <figure class="g4 reveal">${img({ name: 'wok', alt: "Rendang wordt geroerd in een grote wok", sizes: '(max-width: 760px) 50vw, 22vw' })}</figure>
         <figure class="g5 reveal">${img({ name: 'dining-room', alt: "De lichte eetzaal met rotan stoelen en Balinese schilderijen", sizes: '(max-width: 760px) 50vw, 22vw' })}</figure>
@@ -186,7 +188,7 @@ export function homePage() {
       <div class="catering-strip-copy reveal">
         <p class="eyebrow">Catering vanaf 20 personen</p>
         <h2>De warung <em>bij jou</em> op tafel.</h2>
-        <p>Warm geleverd in rechauds, opgebouwd als lopend buffet en de volgende dag weer opgehaald.</p>
+        <p>Warm geleverd in rechauds, door ons klaargezet en de volgende dag weer opgehaald.</p>
         <a class="btn btn-ink" href="${B}/catering">Bekijk cateringmenu's</a>
       </div>
       <ul class="catering-prices reveal">
@@ -212,30 +214,57 @@ export function homePage() {
 }
 
 export function menuPage() {
+  const totalItems = menuSections.reduce((n, s) => n + s.items.length, 0)
+  const prices = menuSections.flatMap(s => s.items.map(it => it.price)).filter(Boolean).map(p => parseFloat(p!.replace('€', '').replace(',', '.').trim()))
+  const min = Math.min(...prices).toFixed(2).replace('.', ',')
+  const max = Math.max(...prices).toFixed(2).replace('.', ',')
   return shell('/menu', `
     <section class="page-hero">
       <div class="page-hero-copy">
         <p class="eyebrow">Dagelijks vers bereid</p>
         <h1>Ons <em>menu</em></h1>
         <p>Van Nasi Campur tot Balinese streetfood. Kies aan de toonbank wat bij je past.</p>
+        <dl class="menu-facts">
+          <div><dt>Op de kaart</dt><dd>${menuSections.length} categorieën · ${totalItems} gerechten</dd></div>
+          <div><dt>Prijzen</dt><dd>€ ${min} – € ${max}</dd></div>
+          <div><dt>Bestellen</dt><dd>Take-away · Eten bij ons · <a href="${UBER}" target="_blank" rel="noreferrer">Uber Eats ↗</a></dd></div>
+        </dl>
       </div>
       <figure class="page-hero-photo">${img({ name: 'plate-nasi-campur', alt: "Nasi campur met rendang, saté lilit, sambal en huisgemaakte sides op een houten tafel", sizes: '(max-width: 900px) 100vw, 55vw', priority: true })}</figure>
     </section>
     <section class="menu-layout section">
       <aside class="menu-side">
         <nav class="menu-jump" aria-label="Menucategorieën">
-          ${menuSections.map((s, i) => `<a href="#menu-${i}">${s.title}</a>`).join('')}
+          <p class="menu-jump-head">Op de kaart</p>
+          ${menuSections.map((s, i) => `<a href="#menu-${i}"><span>${s.title}</span><small>${s.items.length}</small></a>`).join('')}
         </nav>
+        <div class="menu-side-card">
+          <p class="menu-side-card-title">Aan de toonbank</p>
+          <p>Kies los per 100 gram (€ 2,75–€ 4,75) of als complete Nasi Campur (€ 16,50–€ 32,50). Dagverse, huisgemaakte bumbu's, zonder chemische smaakversterkers.</p>
+          <p class="menu-side-card-contact">Vragen? <a href="${TEL}">020 370 42 31</a></p>
+        </div>
+        <div class="menu-side-card menu-side-card--cater">
+          <p class="menu-side-card-title">Groep vanaf 20 personen?</p>
+          <p>Wij verzorgen ook warme Balinese catering op locatie, incl. levering en opbouw.</p>
+          <a class="menu-side-card-link" href="${B}/catering">Bekijk catering →</a>
+        </div>
       </aside>
       <div class="menu-sections">
-        ${menuSections.map((s, i) => `
-          <section class="menu-cat reveal" id="menu-${i}">
-            <header><h2>${s.title}</h2>${s.note ? `<p>${s.note}</p>` : ''}</header>
+        ${menuSections.map((s, i) => {
+          const compact = s.items.every(it => !it.description)
+          const per100 = s.note && /per 100 gram/.test(s.note)
+          return `
+          <section class="menu-cat reveal${compact ? ' menu-cat--compact' : ''}" id="menu-${i}">
+            <header><h2>${s.title}</h2>${s.note ? `<p class="${per100 ? 'menu-cat-note menu-cat-note--price' : 'menu-cat-note'}">${s.note}</p>` : ''}</header>
             <ul>
               ${s.items.map(it => `<li><div class="mi-row"><h3>${it.name}</h3>${it.price ? `<span class="mi-dots" aria-hidden="true"></span><strong>${it.price}</strong>` : ''}</div>${it.description ? `<p>${it.description}</p>` : ''}</li>`).join('')}
             </ul>
-          </section>`).join('')}
-        <p class="menu-disclaimer">Prijzen en beschikbaarheid kunnen wijzigen. Vraag ons team naar allergenen en de gerechten van vandaag.</p>
+          </section>`
+        }).join('')}
+        <div class="menu-disclaimer">
+          <p>Prijzen en beschikbaarheid kunnen wijzigen.</p>
+          <p>Vraag ons team naar allergenen en de gerechten van vandaag — <a href="${TEL}">020 370 42 31</a>.</p>
+        </div>
       </div>
     </section>
   `, 'inner-page')
@@ -270,15 +299,21 @@ export function cateringPage() {
     <section class="page-hero">
       <div class="page-hero-copy">
         <p class="eyebrow">Vanaf 20 personen</p>
-        <h1>Balinees buffet, <em>warm</em> bezorgd.</h1>
-        <p>Wij brengen alles in rechauds, bouwen het buffet op en halen de materialen de volgende dag weer op.</p>
+        <h1>Balinese catering, <em>warm</em> bezorgd.</h1>
+        <p>Wij brengen alles warm in rechauds, zetten het voor je klaar en halen de materialen de volgende dag weer op.</p>
         <a class="btn btn-ink" href="mailto:${MAIL}?subject=Cateringaanvraag">Vraag catering aan</a>
       </div>
-      <figure class="page-hero-photo">${img({ name: 'plate-serve-tray', alt: "Bord wordt rijkelijk gevuld direct vanuit de vitrine, voor catering op maat", sizes: '(max-width: 900px) 100vw, 55vw', priority: true })}</figure>
+      <div class="page-hero-photo cater-pair">
+        <figure>${img({ name: 'catering-locatie-1', alt: "Rechauds met warme gerechten opgesteld op een eiland in een lichte keuken met glazen dak", sizes: '(max-width: 900px) 50vw, 28vw', priority: true })}</figure>
+        <figure>${img({ name: 'catering-locatie-2', alt: "Zes rechauds met curry's en groenten op een werkblad, met lepels en borden ernaast", sizes: '(max-width: 900px) 50vw, 28vw', priority: true })}</figure>
+      </div>
+    </section>
+    <section class="cater-photos section">
+      <figure class="reveal">${img({ name: 'catering-rechauds', alt: "Rechauds met deksels en stapels borden op een aanrecht, klaar voor een cateringopdracht", sizes: '(max-width: 900px) 100vw, 90vw' })}</figure>
     </section>
     <section class="section">
       <h2 class="section-title reveal">Catering <em>menu.</em></h2>
-      <p class="section-sub reveal">Alle prijzen zijn inclusief levering op locatie in chafing dishes.</p>
+      <p class="section-sub reveal">Alle prijzen zijn inclusief levering op locatie in rechauds.</p>
       <div class="cater-grid">
         ${cateringMenus.map(m => `<article class="cater-card reveal"><p class="cater-name">${m.title}</p><p class="cater-price">${m.price}<small> p.p.</small></p><p>${m.text}</p><p class="cater-extras">${m.extras}</p></article>`).join('')}
       </div>
@@ -286,10 +321,11 @@ export function cateringPage() {
         <h3>Toetjes</h3>
         <ul>${cateringDesserts.map(d => `<li><span>${d.name}</span><strong>${d.price}</strong></li>`).join('')}</ul>
       </div>
+      ${cateringCalculatorMarkup()}
       <div class="cater-notes reveal">
         <h2>Meer informatie</h2>
         <div class="cater-info">
-          <p>Voor groepen vanaf 20 personen verzorgen wij catering op locatie. We brengen alles warm in rechauds en zetten het klaar als lopend buffet — optioneel met borden en bestek. Als het buffet helemaal staat, gaan wij weer weg.</p>
+          <p>Voor groepen vanaf 20 personen verzorgen wij Balinese en Indonesische catering op locatie. We brengen alles warm in rechauds en zetten het klaar zodat iedereen zelf kan opscheppen — optioneel met borden en bestek. Zodra alles klaarstaat, gaan wij weer weg.</p>
           <p>We laten kratten achter waarin de borden en het bestek terug kunnen, en halen die de volgende dag op een passend tijdstip weer op. Afwassen is niet nodig.</p>
           <p>Betaling voor de catering dient in zijn geheel vooraf te zijn voldaan.</p>
         </div>
@@ -318,7 +354,7 @@ export function contactPage() {
     <section class="photo-strip section" aria-label="Sfeer bij Made's Warung">
       <figure class="reveal">${img({ name: 'team-counter', alt: "Het lachende team achter de toonbank", sizes: '(max-width: 760px) 100vw, 50vw' })}</figure>
       <figure class="reveal">${img({ name: 'vitrine-color', alt: "Vitrine met verse gerechten van dichtbij", sizes: '(max-width: 760px) 100vw, 25vw' })}</figure>
-      <figure class="reveal">${img({ name: 'es2', alt: "Es campur met een vaasje gipskruid", sizes: '(max-width: 760px) 100vw, 25vw' })}</figure>
+      <figure class="reveal">${img({ name: 'es2', alt: "Koud dessert in een glas, naast een vaasje gipskruid", sizes: '(max-width: 760px) 100vw, 25vw' })}</figure>
     </section>
   `, 'inner-page')
 }

@@ -112,6 +112,8 @@ export const cateringMenus = [
   { title: 'Menu D — Vega', price: '€ 17,50', text: '2 soorten rijst, 3 soorten groente, tempé of tahu en sambal telor (ei).', extras: 'Kroepoek, serundeng en sambal.' },
 ]
 
+export const cateringTableware = { price: '€ 1,50' }
+
 export const cateringDesserts = [
   { name: 'Spekkoek', price: '€ 3,50' },
   { name: 'Dadar Gulung', price: '€ 3,50' },
