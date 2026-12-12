@@ -109,7 +109,7 @@ export const cateringMenus = [
   { title: 'Menu A', price: '€ 21,50', text: '2 soorten rijst, 2 soorten vlees, 2 soorten groente en sambal telor (ei).', extras: 'Kroepoek, serundeng en sambal.' },
   { title: 'Menu B', price: '€ 26,50', text: '2 soorten rijst, 2 soorten vlees, 3 soorten groente, 2 saté ayam met satésaus en sambal telor (ei).', extras: 'Kroepoek, serundeng en sambal.' },
   { title: 'Menu C', price: '€ 29,50', text: '2 soorten rijst, 3 soorten vlees, 2 soorten groente, tempé of tahu, 2 saté ayam met satésaus en sambal telor (ei).', extras: 'Kroepoek, serundeng, atjar en sambal.' },
-  { title: 'Menu D — Vega', price: '€ 17,50', text: '2 soorten rijst, 3 soorten groente, tempé of tahu en sambal telor (ei).', extras: 'Kroepoek, serundeng en sambal.' },
+  { title: 'Menu D — Vega', price: '€ 18,50', text: '2 soorten rijst, 3 soorten groente, tempé of tahu en sambal telor (ei).', extras: 'Kroepoek, serundeng en sambal.' },
 ]
 
 export const cateringTableware = { price: '€ 1,50' }
