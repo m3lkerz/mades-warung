@@ -12,7 +12,7 @@ type Img = { name: string; alt: string; sizes?: string; priority?: boolean; eage
 
 const PORTRAIT = { w: 1600, h: 2413 }
 const LANDSCAPE = { w: 1600, h: 1061 }
-const landscapes = new Set(['bainmarie-color', 'vitrine-color', 'team-counter', 'interior-view', 'terrace-sign', 'counter', 'team-facade', 'staff-smile'])
+const landscapes = new Set(['bainmarie-color', 'vitrine-color', 'team-counter', 'interior-view', 'terrace-sign', 'counter', 'team-facade', 'staff-smile', 'family-close'])
 
 function img({ name, alt, sizes = '(max-width: 760px) 100vw, 50vw', priority = false, eager = false, cls = '' }: Img) {
   const d = landscapes.has(name) ? LANDSCAPE : PORTRAIT
@@ -283,7 +283,7 @@ export function storyPage() {
       <p class="story-lead reveal">${storyParagraphs[0]}</p>
       <div class="story-cols">
         <div class="prose reveal">${storyParagraphs.slice(1, 3).map(p => `<p>${p}</p>`).join('')}</div>
-        <figure class="reveal">${img({ name: 'family-shop', alt: "De familie achter Made's Warung bij de vitrine", sizes: '(max-width: 900px) 100vw, 40vw' })}</figure>
+        <figure class="reveal is-landscape">${img({ name: 'family-close', alt: "De familie achter Made's Warung lachend in de deuropening van de zaak", sizes: '(max-width: 900px) 100vw, 40vw' })}</figure>
       </div>
       <blockquote class="reveal"><p>“Een tafel voor één of twee bestaat daar <em>niet.</em>”</p></blockquote>
       <div class="story-cols reverse">

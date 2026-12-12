@@ -503,6 +503,7 @@ p { text-wrap: pretty; }
 .story-cols.reverse { grid-template-columns: 0.8fr 1fr; }
 .story-cols figure { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); }
 .story-cols figure img { height: 100%; object-fit: cover; }
+.story-cols figure.is-landscape { aspect-ratio: 3 / 2; }
 .prose p { margin-bottom: 20px; color: var(--ink-soft); font-size: 18px; }
 .prose .sign { font-family: var(--display); font-style: italic; font-size: 30px; color: var(--terracotta); }
 .long-story blockquote { margin: 96px 0; text-align: center; }
