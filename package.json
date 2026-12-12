@@ -8,7 +8,8 @@
     "build": "tsc && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "qa": "node scripts/qa.mjs",
-    "test": "npm run build && npm run qa"
+    "test": "npm run build && npm run qa",
+    "deploy": "npm run build && npx -y wrangler@4.173.1 pages deploy dist --project-name mades-warung --branch main --commit-dirty=true"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
