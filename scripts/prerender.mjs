@@ -9,6 +9,16 @@ const BASE = (process.env.BASE_PATH || '/').replace(/\/$/, '')
 const baseURL = `http://127.0.0.1:${port}${BASE}`
 const executablePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
+// Prerender zonder tijdgebonden status of testpad: de open-status wordt in de browser opnieuw berekend
+const neutralizeOpenStatus = page =>
+  page.evaluate(() => {
+    document.querySelectorAll('.open-status').forEach(el => {
+      el.classList.remove('is-open', 'is-closed')
+      const span = el.querySelector('[data-open-text]')
+      if (span) span.textContent = 'Wo t/m ma · 12:00–20:00'
+    })
+  })
+
 const server = await preview({
   preview: { host: '127.0.0.1', port, strictPort: true },
   base: process.env.BASE_PATH || '/',
@@ -21,6 +31,7 @@ try {
   for (const route of routes) {
     const page = await context.newPage()
     await page.goto(`${baseURL}${route}`, { waitUntil: 'networkidle' })
+    await neutralizeOpenStatus(page)
     const html = await page.content()
     const target = route === '/' ? join('dist', 'index.html') : join('dist', route.slice(1), 'index.html')
     await mkdir(join(target, '..'), { recursive: true })
@@ -33,6 +44,14 @@ try {
 
   const missing = await context.newPage()
   await missing.goto(`${baseURL}/definitely-missing`, { waitUntil: 'networkidle' })
+  await neutralizeOpenStatus(missing)
+  await missing.evaluate(() => {
+    document.querySelector('link[rel="canonical"]')?.remove()
+    const robots = document.createElement('meta')
+    robots.name = 'robots'
+    robots.content = 'noindex'
+    document.head.appendChild(robots)
+  })
   await writeFile(join('dist', '404.html'), await missing.content(), 'utf8')
   await missing.close()
   console.log('Prerendered 404 -> dist/404.html')
